@@ -52,7 +52,6 @@ public class FacelessRenderer extends MobRenderer<FacelessEntity, FacelessRender
 
     @Override
     public Identifier getTextureLocation(FacelessRenderState state) {
-		// TODO: Improve texture faceless.png
         return Identifier.fromNamespaceAndPath(
             VoidDimension.MOD_ID,
             "textures/entity/faceless.png"

@@ -13,7 +13,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-// TODO: Implement entity FacelessEntity
 public class FacelessEntity extends CorruptedHostileEntity implements ScreamAttackUser {
     public final AnimationState attackAnimationState = new AnimationState();
 	public final AnimationState sufferingAnimationState = new AnimationState();
