@@ -15,14 +15,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 
-public class ScreamAttackGoal<T extends ModHostileEntity & ScreamAttackUser>
+public class WindChangingScreamAttackGoal<T extends ModHostileEntity & ScreamAttackUser>
 	extends SlowMovementGoal<T>
 {
 	protected final int attackRadius;
 	protected final int screamAttackTick;
 	protected final SoundEvent screamSound;
 
-	public ScreamAttackGoal(
+	public WindChangingScreamAttackGoal(
 		T entity, int attackRadius, int screamAttackTick, SoundEvent screamSound
 	) {
 		super(entity);
@@ -60,6 +60,7 @@ public class ScreamAttackGoal<T extends ModHostileEntity & ScreamAttackUser>
 
 		if (this.tick == this.screamAttackTick) {
 			this.entity.playSound(this.screamSound);
+			this.controlWind();
 			this.performScreamAttack();
 			this.stop();
 		}
@@ -81,7 +82,6 @@ public class ScreamAttackGoal<T extends ModHostileEntity & ScreamAttackUser>
 				continue;
 			}
 
-			// TODO: Change damage source
 			victim.hurtServer(serverLevel, ModDamageSources.scream(serverLevel), 9f);
 			victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 400, 0));
 		}
@@ -89,8 +89,13 @@ public class ScreamAttackGoal<T extends ModHostileEntity & ScreamAttackUser>
 
 	protected boolean shouldIgnoreVictim(LivingEntity victim) {
 		return victim instanceof BossEntity ||
-			victim == this.entity || 
-			!McCodeHelper.isTargetVisible(entity, victim) || 
-			victim.isBlocking();
+				victim == this.entity ||
+				!McCodeHelper.isTargetVisible(entity, victim) ||
+				victim.isBlocking();
+	}
+
+	// TODO: Change direction of the wind
+	protected void controlWind() {
+		
 	}
 }

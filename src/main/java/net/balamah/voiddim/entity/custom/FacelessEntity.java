@@ -1,11 +1,11 @@
 package net.balamah.voiddim.entity.custom;
 
 import net.balamah.voiddim.entity.ModEntityStatuses;
-import net.balamah.voiddim.entity.custom.ai.goal.ScreamAttackGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.WindChangingScreamAttackGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.ScreamAttackUser;
+import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityEvent.Value;
 import net.minecraft.world.entity.EntityType;
@@ -83,9 +83,8 @@ public class FacelessEntity extends CorruptedHostileEntity implements ScreamAtta
 	protected void registerGoals() {
 		super.registerGoals();
 
-		// TODO: Change sound
 		this.goalSelector.addGoal(
-			1, new ScreamAttackGoal<>(this, 12, 10, SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM)
+			1, new WindChangingScreamAttackGoal<>(this, 12, 10, ModSounds.FACELESS_SCREAM)
 		);
 	}
 }

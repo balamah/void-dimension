@@ -556,5 +556,11 @@
 		"sounds": [
 			"void-dimension:void_twin/death"
 		]
+	},
+	"faceless.scream": {
+		"subtitle": "sound.void-dimension.faceless.scream",
+		"sounds": [
+			"void-dimension:faceless/scream"
+		]
 	}
 }
