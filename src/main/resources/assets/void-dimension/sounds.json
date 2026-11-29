@@ -560,7 +560,10 @@
 	"faceless.scream": {
 		"subtitle": "sound.void-dimension.faceless.scream",
 		"sounds": [
-			"void-dimension:faceless/scream"
+			{
+				"name": "void-dimension:faceless/scream",
+				"volume": 0.2
+			}
 		]
 	}
 }
