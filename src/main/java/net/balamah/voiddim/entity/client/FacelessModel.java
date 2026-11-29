@@ -12,7 +12,6 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class FacelessModel extends EntityModel<FacelessRenderState> {
     public static final ModelLayerLocation FACELESS =
@@ -38,7 +37,6 @@ public class FacelessModel extends EntityModel<FacelessRenderState> {
     private final ModelPart left_elbow;
     private final ModelPart jaw;
     private final ModelPart jaw_teeth;
-    private final ModelPart decoration;
 
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation attackAnimation;
@@ -64,7 +62,6 @@ public class FacelessModel extends EntityModel<FacelessRenderState> {
         this.left_elbow = this.left_arm.getChild("left_elbow");
         this.jaw = this.root.getChild("jaw");
         this.jaw_teeth = this.jaw.getChild("jaw_teeth");
-        this.decoration = this.root.getChild("decoration");
 
         this.walkAnimation = FacelessAnimations.WALK.bake(this.root);
         this.attackAnimation = FacelessAnimations.ATTACK.bake(this.root);
@@ -332,18 +329,6 @@ public class FacelessModel extends EntityModel<FacelessRenderState> {
                 .texOffs(64, 25).addBox(-3.0F, -4.75F, -0.5F, 1.0F, 3.0F, 1.0F)
                 .texOffs(22, 36).addBox(-2.0F, -5.25F, -1.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(-0.01F)),
             PartPose.offset(1.0F, 1.0F, -1.0F)
-        );
-
-        root.addOrReplaceChild(
-            "decoration",
-            CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-10.0F, -8.0F, 1.0F, 20.0F, 9.0F, 0.0F)
-                .texOffs(26, 9).addBox(-9.0F, -16.0F, 1.0F, 18.0F, 8.0F, 0.0F)
-                .texOffs(58, 48).addBox(-3.25F, -25.5F, 0.25F, 7.0F, 5.0F, 0.0F)
-                .texOffs(62, 63).addBox(-2.5F, -27.5F, 0.25F, 5.0F, 2.0F, 0.0F)
-                .texOffs(64, 23).addBox(-2.0F, -29.5F, 0.25F, 4.0F, 2.0F, 0.0F)
-                .texOffs(38, 20).addBox(-8.0F, -19.0F, 1.0F, 16.0F, 3.0F, 0.0F),
-            PartPose.ZERO
         );
 
         return LayerDefinition.create(mesh, 128, 128);
