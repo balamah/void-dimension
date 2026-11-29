@@ -109,6 +109,8 @@ public class McCodeHelper {
 		entityCorruptionAscensionMap.put(ModEntities.SHATTERED_SENTINEL, ModEntities.SHATTERED_SENTINEL_MASTER);
 		entityCorruptionAscensionMap.put(ModEntities.CORRUPTED_PLAYER, ModEntities.AGGRESSIVE_NULL);
 		entityCorruptionAscensionMap.put(ModEntities.AGGRESSIVE_NULL, ModEntities.VOID_BOUND_SERVANT);
+		entityCorruptionAscensionMap.put(ModEntities.GHOST, ModEntities.VOID_HANGMAN);
+		entityCorruptionAscensionMap.put(ModEntities.VOID_HANGMAN, ModEntities.EYE_BRIGHT);
 		entityCorruptionAscensionMap.put(EntityTypes.CREAKING, ModEntities.UNKNOWN_ONE);
 	}
 
