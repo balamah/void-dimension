@@ -43,7 +43,7 @@ public class VoidHangmanEntity extends CorruptedHostileEntity {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 			.add(Attributes.FOLLOW_RANGE, 32)
-			.add(Attributes.MOVEMENT_SPEED, 0.2F)
+			.add(Attributes.MOVEMENT_SPEED, 0.3F)
 			.add(Attributes.ATTACK_DAMAGE, 9.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.MAX_HEALTH, 30);

@@ -4,7 +4,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.phys.Vec3;
+import net.balamah.voiddim.VoidDimension;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 
 public class SlowedRandomStrollGoal extends WaterAvoidingRandomStrollGoal {
@@ -33,8 +37,6 @@ public class SlowedRandomStrollGoal extends WaterAvoidingRandomStrollGoal {
 	public void start() {
 		super.start();
 
-		this.moveBackward();
-
 		if (!this.entityAttributeInstance.hasModifier(attributeId)) {
 			this.entityAttributeInstance.addTransientModifier(this.attributeModifier);
 		}
@@ -57,17 +59,6 @@ public class SlowedRandomStrollGoal extends WaterAvoidingRandomStrollGoal {
 		if (this.tick >= this.movingBackwardsTickCount) {
 			this.removeSpeedModifier();
 		}
-	}
-
-	protected void moveBackward() {
-		float yaw = this.mob.getYRot();
-
-		double speed = 1;
-
-		double x = -Math.sin(Math.toRadians(yaw)) * speed;
-		double z = Math.cos(Math.toRadians(yaw)) * speed;
-
-		this.mob.setDeltaMovement(x, this.mob.getDeltaMovement().y, z);
 	}
 
 	protected void removeSpeedModifier() {
