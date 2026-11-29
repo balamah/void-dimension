@@ -338,7 +338,10 @@ public class FacelessModel extends EntityModel<FacelessRenderState> {
     public void setupAnim(FacelessRenderState state) {
         super.setupAnim(state);
 
-		this.walkAnimation.apply(state.walkAnimationState, state.ageInTicks);
+		this.walkAnimation.applyWalk(
+			state.walkAnimationPos, state.walkAnimationSpeed, 2.0F, 2.5F
+		);
+
 		this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
 		this.sufferingAnimation.apply(state.sufferingAnimationState, state.ageInTicks);
     }

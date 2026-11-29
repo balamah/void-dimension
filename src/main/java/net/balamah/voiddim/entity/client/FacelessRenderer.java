@@ -46,7 +46,6 @@ public class FacelessRenderer extends MobRenderer<FacelessEntity, FacelessRender
     ) {
         super.extractRenderState(entity, state, partialTick);
 
-        state.walkAnimationState.copyFrom(entity.walkAnimationState);
         state.attackAnimationState.copyFrom(entity.attackAnimationState);
         state.sufferingAnimationState.copyFrom(entity.sufferingAnimationState);
     }
