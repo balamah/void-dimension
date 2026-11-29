@@ -1,15 +1,9 @@
 package net.balamah.voiddim.entity.custom.ai.goal;
 
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.phys.Vec3;
-import net.balamah.voiddim.VoidDimension;
-import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.resources.Identifier;
 
 public class SlowedRandomStrollGoal extends WaterAvoidingRandomStrollGoal {
 	protected final int movingBackwardsTickCount;

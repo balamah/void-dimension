@@ -18,7 +18,7 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 
-// TODO: Implement entity VoidTwinEntity
+// TODO: Add sounds to VoidHangmanEntity
 public class VoidHangmanEntity extends CorruptedHostileEntity {
 	public final AnimationState attackAnimationState = new AnimationState();
 
