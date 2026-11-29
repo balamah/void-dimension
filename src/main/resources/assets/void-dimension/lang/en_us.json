@@ -111,12 +111,14 @@
 	"death.attack.soul_burn": "%1$s died from soul burning",
 	"death.attack.shockwave": "%1$s died from shockwave",
 	"death.attack.vengeful_spirit": "%1$s died from vengeful spirit",
+	"death.attack.scream": "%1$s died from a scream",
 
 	"death.attack.corruption.player": "%1$s died from corruption",
 	"death.attack.eye_bright_head.player": "%1$s died from eye bright's head",
 	"death.attack.soul_burn.player": "%1$s died from soul burning",
 	"death.attack.shockwave.player": "%1$s died from shockwave",
 	"death.attack.vengeful_spirit.player": "%1$s died from vengeful spirit",
+	"death.attack.scream.player": "%1$s died from a scream",
 
 	"itemgroup.void-dimension.items": "Void dimension",
 

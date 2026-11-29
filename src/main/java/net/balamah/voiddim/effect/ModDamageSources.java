@@ -31,6 +31,10 @@ public class ModDamageSources {
 		return getBasicDamageSource(world, ModEffects.SHOCKWAVE_DAMAGE.identifier());
 	}
 
+	public static DamageSource scream(ServerLevel world) {
+		return getBasicDamageSource(world, ModEffects.SCREAM_DAMAGE.identifier());
+	}
+
 	public static DamageSource thrownBlock(ServerLevel world) {
 		return getBasicDamageSource(world, ModEffects.THROWN_BLOCK_DAMAGE.identifier());
 	}

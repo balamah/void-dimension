@@ -25,6 +25,9 @@ public class ModEffects {
 	public static final ResourceKey<DamageType> SHOCKWAVE_DAMAGE =
 		registerDamageType("shockwave");
 
+	public static final ResourceKey<DamageType> SCREAM_DAMAGE =
+		registerDamageType("scream");
+
 	public static final ResourceKey<DamageType> THROWN_BLOCK_DAMAGE =
 		registerDamageType("thrown_block");
 
