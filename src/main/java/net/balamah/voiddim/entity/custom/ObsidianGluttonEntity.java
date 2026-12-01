@@ -2,6 +2,7 @@ package net.balamah.voiddim.entity.custom;
 
 import java.util.Arrays;
 
+import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.ApproachCollectItemsGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.ItemCollector;
@@ -13,8 +14,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityEvent.Value;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -30,12 +31,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 
-// TODO: Implement entity ObsidianGluttonEntity
 public class ObsidianGluttonEntity extends CorruptedHostileEntity
 	implements ItemCollector, InventoryCarrier
 {
-
-	public final AnimationState idleAnimationState = new AnimationState();
 	public final AnimationState attack1AnimationState = new AnimationState();
 	public final AnimationState attack2AnimationState = new AnimationState();
 
@@ -45,15 +43,19 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 		Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE, ModItems.VOID_PICKAXE
 	};
 
+	protected final AnimationState[] attackAnimations = { 
+		attack1AnimationState, attack2AnimationState
+	};
+
 	private static final EntityDataAccessor<Float> DATA_SIZE =
 		SynchedEntityData.defineId(ObsidianGluttonEntity.class, EntityDataSerializers.FLOAT);
 
-	public SimpleContainer getInventory() {
-		return this.inventory;
-	}
-
 	public ObsidianGluttonEntity(EntityType<? extends Monster> entityType, Level world) {
 		super(entityType, world);
+	}
+
+	public SimpleContainer getInventory() {
+		return this.inventory;
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -112,11 +114,6 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 		super.knockback(power, xd, zd, source, damage);
 	}
 
-	@Override
-	public boolean canPickUpLoot() {
-		return false;
-	}
-
 	public float getSize() {
 		return this.entityData.get(DATA_SIZE);
 	}
@@ -127,6 +124,21 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 
 		if (DATA_SIZE.equals(accessor)) {
 			this.refreshDimensions();
+		}
+	}
+
+	@Override
+	public void handleEntityEvent(@Value byte id) {
+		switch (id) {
+			case ModEntityStatuses.ATTACK:
+				this.stopAnimations(this.attackAnimations);
+				this.playRandomAnimation(this.attackAnimations);
+				break;
+			case ModEntityStatuses.STOP_ATTACK:
+				this.stopAnimations(this.attackAnimations);
+				break;
+			default: super.handleEntityEvent(id);
+				break;
 		}
 	}
 
@@ -159,6 +171,37 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 		super.readAdditionalSaveData(input);
 		this.readInventoryFromTag(input);
 		this.updateSize();
+	}
+
+	@Override
+	protected void tickDeath() {
+		boolean droppedInventory = false;
+		if (!droppedInventory) {
+			double x = this.getX();
+			double y = this.getY();
+			double z = this.getZ();
+
+			for (ItemStack itemStack : this.inventory) {
+				if (itemStack.isEmpty()) {
+					continue;
+				}
+
+				ItemEntity itemEntity = new ItemEntity(this.level(), x, y, z, itemStack.copy());
+
+				level().addFreshEntity(itemEntity);
+				itemStack.setCount(0);
+			}
+
+			droppedInventory = true;
+		}
+
+		super.tickDeath();
+	}
+
+	// FIXME: Immortality
+	@Override
+	public float getHealth() {
+		return super.getHealth() + this.entityData.get(DATA_SIZE);
 	}
 
 	@Override

@@ -37,7 +37,6 @@ public class ObsidianGluttonRenderer
 	{
 		super.extractRenderState(entity, renderState, f);
 
-		renderState.idleAnimationState.copyFrom(entity.idleAnimationState);
 		renderState.attack1AnimationState.copyFrom(entity.attack1AnimationState);
 		renderState.attack2AnimationState.copyFrom(entity.attack2AnimationState);
 
