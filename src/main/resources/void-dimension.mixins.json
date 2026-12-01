@@ -10,7 +10,8 @@
 		"EntityMixin",
 		"FireblockMixin",
 		"ItemPropertiesAccessor",
-		"JukeboxBlockMixin"
+		"JukeboxBlockMixin",
+		"AnvilMenuMixin"
 	],
 	"client": [
 		"AtmosphericFogModifierMixin",

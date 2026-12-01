@@ -32,7 +32,7 @@ public class VoidArmorMaterial {
 				ArmorType.LEGGINGS, 8,
 				ArmorType.BOOTS, 5
 		),
-		15,
+		9,
 		SoundEvents.ARMOR_EQUIP_NETHERITE,
 		3.5F,
 		0.2F,
