@@ -7,4 +7,5 @@ public class ObsidianGluttonRenderState extends LivingEntityRenderState {
 	public final AnimationState idleAnimationState = new AnimationState();
 	public final AnimationState attack1AnimationState = new AnimationState();
 	public final AnimationState attack2AnimationState = new AnimationState();
+	public float itemsCount = 1;
 }
