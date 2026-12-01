@@ -9,7 +9,9 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -85,6 +87,22 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity implements Ite
 
 	public float getSize() {
 		return this.entityData.get(DATA_SIZE);
+	}
+
+	@Override
+	public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+		super.onSyncedDataUpdated(accessor);
+
+		if (DATA_SIZE.equals(accessor)) {
+			this.refreshDimensions();
+		}
+	}
+
+	@Override
+	protected EntityDimensions getDefaultDimensions(Pose pose) {
+		float size = this.entityData.get(DATA_SIZE);
+
+		return super.getDefaultDimensions(pose).scale(size);
 	}
 
 	protected void updateSize() {
