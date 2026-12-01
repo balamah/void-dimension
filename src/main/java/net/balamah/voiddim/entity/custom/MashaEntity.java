@@ -38,7 +38,7 @@ public class MashaEntity extends AnomalyEntity {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
 			.add(Attributes.FOLLOW_RANGE, 32)
-			.add(Attributes.MOVEMENT_SPEED, 0.2F)
+			.add(Attributes.MOVEMENT_SPEED, 0.3F)
 			.add(Attributes.STEP_HEIGHT, 3.0)
 			.add(Attributes.MAX_HEALTH, 320);
 	}

@@ -82,7 +82,7 @@ public class MashaModel extends EntityModel<BasicRenderState> {
 		this.left_calf3 = this.left_leg.getChild("left_calf3");
 		this.right_boot3 = this.left_calf3.getChild("right_boot3");
 
-		this.walkAnimation = ShatteredSentinelMasterAnimations.WALK.bake(root);
+		this.walkAnimation = MashaAnimations.WALK.bake(root);
 	}
 
 	public static LayerDefinition getTexturedModelData() {
