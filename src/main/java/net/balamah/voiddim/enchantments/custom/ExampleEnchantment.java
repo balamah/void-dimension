@@ -15,6 +15,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 
+// TODO: Remove ExampleEnchantment(LevelBasedValue amount) enchantment
 public record ExampleEnchantment(LevelBasedValue amount) implements EnchantmentEntityEffect {
 	public static final MapCodec<ExampleEnchantment> CODEC = RecordCodecBuilder.mapCodec(instance ->
 		instance.group(

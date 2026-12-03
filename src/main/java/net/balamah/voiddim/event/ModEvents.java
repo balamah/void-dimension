@@ -79,6 +79,8 @@ public class ModEvents {
 				if (victim.getEntity() instanceof ServerPlayer player) {
 					CorruptedEntityKilledTracker.markKill(player);
 				}
-			});
+		});
+
+		// TODO: For pashaaaon: create event for the wind changing
 	}
 }

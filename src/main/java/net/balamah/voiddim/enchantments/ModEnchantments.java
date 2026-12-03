@@ -12,11 +12,16 @@ import net.minecraft.core.Registry;
 
 public class ModEnchantments {
 	/*
-	 * Example registration
-	 * public static MapCodec<LightningEnchantmentEffect> LIGHTNING_EFFECT =
-	 *      register("lightning_effect", LightningEnchantmentEffect.CODEC);
+	 * TODO: For pashaaon: create enchantments
+	 * - [ ] Lord of the winds	:: trident
+	 *   Moves wind according to the trident's direction
+	 * - [ ] Wind attack		:: swords
+	 *   Knockback but with wind. Strength depends on the enchantment level
+	 * - [ ] Wind defense		:: armor
+	 *   Defense against knockback. Strength depends on the enchantment level
 	 */
 	
+	// TODO: Remove EXAMPLE enchantment registration
 	public static MapCodec<ExampleEnchantment> EXAMPLE = register("example", ExampleEnchantment.CODEC);
 
 	public static void registerModEnchantments() {
