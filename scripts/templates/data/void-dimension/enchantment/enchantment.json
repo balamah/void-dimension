@@ -1,14 +1,14 @@
 {
 	"anvil_cost": 5,
 	"description": {
-		"translate": "enchantment.void-dimension.future-name"
+		"translate": "enchantment.void-dimension.enchantment.only-name"
 	},
 	"effects": {
 		"minecraft:post_attack": [
 			{
 				"affected": "victim",
 				"effect": {
-					"type": "void-dimension:future-name",
+					"type": "void-dimension:only-name",
 					"amount": {
 						"type": "minecraft:linear",
 						"base": 0.4,
