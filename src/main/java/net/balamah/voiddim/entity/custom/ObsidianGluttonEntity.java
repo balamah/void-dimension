@@ -175,6 +175,7 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 
 	@Override
 	protected void tickDeath() {
+		// Without boolean droppedInventory, eaten items will be doubled.
 		boolean droppedInventory = false;
 		if (!droppedInventory) {
 			double x = this.getX();
@@ -199,10 +200,10 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 	}
 
 	// FIXME: Immortality
-	@Override
-	public float getHealth() {
-		return super.getHealth() + this.entityData.get(DATA_SIZE);
-	}
+	// @Override
+	// public float getHealth() {
+	// 	return super.getHealth() + this.entityData.get(DATA_SIZE);
+	// }
 
 	@Override
 	protected void registerGoals() {

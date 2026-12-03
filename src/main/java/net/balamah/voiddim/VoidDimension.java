@@ -13,6 +13,7 @@ import net.balamah.voiddim.data.loot.ModLootTables;
 import net.balamah.voiddim.item.ModItemGroups;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.effect.ModEffects;
+import net.balamah.voiddim.enchantments.ModEnchantments;
 import net.balamah.voiddim.potion.ModPotions;
 import net.balamah.voiddim.tag.ModBlockTags;
 import net.balamah.voiddim.tag.ModItemTags;
@@ -46,6 +47,7 @@ public class VoidDimension implements ModInitializer {
 		ModEvents.registerModEvents();
 		ModLootTables.registerModLootTables();
 		ModWorldGeneration.registerModWorldGeneration();
+		ModEnchantments.registerModEnchantments();
 
 		// Register neccessary elements on the server side
 		ModParticleTypes.registerParticlesServer();
