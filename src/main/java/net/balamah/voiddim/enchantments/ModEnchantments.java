@@ -16,6 +16,8 @@ public class ModEnchantments {
 	 * public static MapCodec<LightningEnchantmentEffect> LIGHTNING_EFFECT =
 	 *      register("lightning_effect", LightningEnchantmentEffect.CODEC);
 	 */
+	
+	public static MapCodec<ExampleEnchantment> EXAMPLE = register("example", ExampleEnchantment.CODEC);
 
 	public static void registerModEnchantments() {
 		VoidDimension.LOGGER.info("Registering EnchantmentEffects for" + VoidDimension.MOD_ID);

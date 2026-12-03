@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # $1 :: action [create, delete, show]
-# $2 :: object [item, block, structure, simpleFeature]
+# $2 :: object [item, block, structure, simpleFeature, enchantment]
 # $3 :: feature name that matches with texture name
 
 . ./scripts/functions.sh
@@ -38,6 +38,10 @@ simpleFeatureFiles=(
 
 oreFiles=(
 	"$worldgen/configured_feature/ore.json" "$worldgen/placed_feature/ore.json"
+)
+
+enchantmentFiles=(
+	"$data/enchantment/enchantment.json"
 )
 
 printRecommendation() {
@@ -145,6 +149,7 @@ create() {
 			read -p \
 				 "File $destination exists, overwrite? (y to overwrite) >>> " \
 				 confirmation
+
 			firstSymbol=$(echo "$confirmation" | awk '{print substr($0,1,1)}')
 
 			[ "$firstSymbol" = 'y' ] && \
