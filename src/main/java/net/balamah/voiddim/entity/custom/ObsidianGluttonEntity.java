@@ -2,6 +2,7 @@ package net.balamah.voiddim.entity.custom;
 
 import java.util.Arrays;
 
+import net.balamah.voiddim.VoidDimension;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.ApproachCollectItemsGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
@@ -64,7 +65,7 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 			.add(Attributes.MOVEMENT_SPEED, 0.2F)
 			.add(Attributes.ATTACK_DAMAGE, 1.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
-			.add(Attributes.MAX_HEALTH, 35);
+			.add(Attributes.MAX_HEALTH, 25);
 	}
 
 	@Override
@@ -156,7 +157,8 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 				size += 0.2f * itemStack.getCount();
 			}
 		}
-
+		
+		this.updateHealth();
 		this.entityData.set(DATA_SIZE, size);
 	}
 
@@ -199,12 +201,6 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 		super.tickDeath();
 	}
 
-	// FIXME: Immortality
-	// @Override
-	// public float getHealth() {
-	// 	return super.getHealth() + this.entityData.get(DATA_SIZE);
-	// }
-
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
@@ -226,5 +222,20 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 		}
 
 		return false;
+	}
+
+	protected void updateHealth() {
+		if (this.level().isClientSide()) {
+			return;
+		}
+
+		// HACK: Keep in sync baseHealth with Attributes.MAX_HEALTH
+		double baseHealth = 25;
+		double healthMultiplier = (this.inventory.isEmpty()) ? 1 : 1.2;
+		double newHealth = (this.inventory.isEmpty()) ?
+			this.getHealth() : baseHealth * this.getSize() * healthMultiplier;
+
+		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(newHealth);
+		this.setHealth((float) newHealth);
 	}
 }
