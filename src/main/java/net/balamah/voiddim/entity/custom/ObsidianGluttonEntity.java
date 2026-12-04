@@ -2,9 +2,10 @@ package net.balamah.voiddim.entity.custom;
 
 import java.util.Arrays;
 
-import net.balamah.voiddim.VoidDimension;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.ApproachCollectItemsGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.ModNearestEntityTargetGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.NearestPlayerTargetGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.ItemCollector;
 import net.balamah.voiddim.item.ModItems;
@@ -14,6 +15,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityEvent.Value;
@@ -62,7 +64,7 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 			.add(Attributes.FOLLOW_RANGE, 32)
-			.add(Attributes.MOVEMENT_SPEED, 0.2F)
+			.add(Attributes.MOVEMENT_SPEED, 0.37F)
 			.add(Attributes.ATTACK_DAMAGE, 1.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.MAX_HEALTH, 25);
@@ -205,7 +207,17 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 	protected void registerGoals() {
 		super.registerGoals();
 
-		this.goalSelector.addGoal(2, new ApproachCollectItemsGoal<>(this, 2f));
+		this.goalSelector.addGoal(0, new ApproachCollectItemsGoal<>(this, 1.4f));
+	}
+
+	@Override
+	protected void initTargets() {
+	    super.initTargets();
+
+		this.targetSelector.addGoal(2, new NearestPlayerTargetGoal(this, 32));
+		this.targetSelector.addGoal(
+			3, new ModNearestEntityTargetGoal<AgeableMob>(this, 32, AgeableMob.class)
+		);
 	}
 
 	@Override
