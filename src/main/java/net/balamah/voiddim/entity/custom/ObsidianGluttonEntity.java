@@ -13,6 +13,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
@@ -72,7 +73,8 @@ public class ObsidianGluttonEntity extends CorruptedHostileEntity
 
 	@Override
 	public boolean canCollectItem(ItemEntity itemEntity) {
-		return !itemEntity.hasPickUpDelay() && this.inventory.canAddItem(itemEntity.getItem());
+		return !itemEntity.hasPickUpDelay() && this.inventory.canAddItem(itemEntity.getItem()) &&
+			!itemEntity.getItem().is(ItemTags.PICKAXES);
 	}
 
 	@Override
