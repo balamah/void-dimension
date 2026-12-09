@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.JukeboxPlayable;
 import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorMaterial;
@@ -29,7 +30,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.balamah.voiddim.item.custom.*;
 import net.balamah.voiddim.material.armor.VoidArmorMaterial;
-import net.balamah.voiddim.item.custom.PrayerItem;
 import net.balamah.voiddim.material.ModMaterials;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.block.ModBlocks;
@@ -147,6 +147,17 @@ public class ModItems {
 					1.0F, 1.075F, 0.4F,
 					2.5F, 6.5F, 5.5F, 5.1F, 7.75F, 4.6F
 				)
+		);
+
+	public static final Item OBSIDIAN_CROSSBOW =
+		register(
+			"obsidian_crossbow",
+			settings -> new ModCrossbowItem(settings, 13f),
+			() -> new Item.Properties()
+				.stacksTo(1)
+				.durability(1000)
+				.component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
+				.enchantable(1)
 		);
 
 	public static final Item VOID_HELMET =

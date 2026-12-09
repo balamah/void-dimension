@@ -1,0 +1,6 @@
+{
+	"parent": "void-dimension:item/obsidian_crossbow",
+	"textures": {
+		"layer0": "void-dimension:item/obsidian_crossbow_arrow"
+	}
+}
