@@ -4,11 +4,16 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.level.Level;
+import net.balamah.voiddim.entity.custom.AscendedPillagerEntity;
 
 public class ModCrossbowItem extends CrossbowItem {
 	protected final float shootingPower;
@@ -40,5 +45,22 @@ public class ModCrossbowItem extends CrossbowItem {
 
 	protected float getShootingPower(final ChargedProjectiles projectiles) {
 		return this.shootingPower;
+	}
+
+	@Override
+	protected Projectile createProjectile(
+		final Level level, final LivingEntity shooter, final ItemStack weapon,
+		final ItemStack projectile, final boolean isCrit
+	) {
+		Projectile projectileEntity = super.createProjectile(
+			level, shooter, weapon, projectile, isCrit
+		);
+		if (shooter instanceof AscendedPillagerEntity && projectileEntity instanceof AbstractArrow arrow) {
+			arrow.setBaseDamage(
+				shooter.getAttributeValue(Attributes.ATTACK_DAMAGE) / CrossbowItem.MOB_ARROW_POWER
+			);
+		}
+
+		return projectileEntity;
 	}
 }
