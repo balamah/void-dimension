@@ -7,9 +7,12 @@ import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.monster.Monster;
+import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.Level;
@@ -33,6 +36,16 @@ public class AscendedVindicatorEntity extends Vindicator {
 	}
 
 	@Override
+	public int getAmbientSoundInterval() {
+		return (this.getTarget() == null) ? 80 : 40;
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return 1f;
+	}
+
+	@Override
 	protected void populateDefaultEquipmentSlots(
 		final RandomSource random, final DifficultyInstance difficulty
 	) {
@@ -46,5 +59,21 @@ public class AscendedVindicatorEntity extends Vindicator {
 				this.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)
 			)
 		);
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return (this.getTarget() == null) ?
+			ModSounds.ASCENDED_ILLAGER_AMBIENT : ModSounds.ASCENDED_ILLAGER_LAUGH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return ModSounds.ASCENDED_ILLAGER_DAMAGE;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.ASCENDED_ILLAGER_DEATH;
 	}
 }

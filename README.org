@@ -771,6 +771,10 @@ They are located in =src/main/java/net/balamah/voiddim/custom/helpers=.
 - void_twin.damage                       :: blade of darkness (herida-caballero[12].wav)
 - void_twin.death                        :: blade of darkness (muerte-caballero[12].wav)
 - faceless.scream                        :: https://pixabay.com/sound-effects/search/ghost%20cry/ (Liecio Something Haunted Passing by)
+- ascended_illager.damage                :: blade of darkness (HeridaDkn[1-2].wav)
+- ascended_illager.death                 :: blade of darkness (MuerteDkn[1-2].wav)
+- ascended_illager.ambient               :: blade of darkness (RespiractionDkn[1-4].wav)
+- ascended_illager.laugh                 :: blade of darkness (RisaDkn[1-2].wav)
 
 ** Textures
 - Corrupted mobs black skin :: https://modrinth.com/mod/intothevoid
