@@ -1,12 +1,16 @@
 package net.balamah.voiddim;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
 import net.fabricmc.api.ClientModInitializer;
 import net.balamah.voiddim.custom.NonLivingEntitySpecs;
+import net.balamah.voiddim.custom.helpers.GettersHelper;
 import net.balamah.voiddim.particle.ModParticleTypes;
 import net.balamah.voiddim.custom.BipedEntitySpecs;
 import net.balamah.voiddim.custom.EntitySpecs;
@@ -159,7 +163,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<DopplerEntity>(ModEntities.DOPPLER,    				
 								  DopplerModel.DOPPLER,
 								  DopplerModel.getTexturedModelData(),
-								  DopplerRenderer::new)
+								  DopplerRenderer::new),
+				new EntitySpecs<AscendedVindicatorEntity>(ModEntities.ASCENDED_VINDICATOR,
+								  GettersHelper.getModelLayerLocation("ascended_vindicator"),
+								  IllagerModel.createBodyLayer(),
+								  AscendedVindicatorRenderer::new)
 				);
 
 

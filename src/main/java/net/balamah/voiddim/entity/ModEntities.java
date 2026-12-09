@@ -418,6 +418,14 @@ public class ModEntities {
 			.sized(0.6F, 3.0F)
 		);
 
+	public static final EntityType<AscendedVindicatorEntity> ASCENDED_VINDICATOR =
+		register(
+			"ascended_vindicator",
+			AscendedVindicatorEntity.class,
+			EntityType.Builder.<AscendedVindicatorEntity>of(AscendedVindicatorEntity::new, MobCategory.MONSTER)
+			.sized(0.6F, 2.0F)
+		);
+
 	// Looks bad, but it should be this way.
 	// Otherwise entities will not spawn on servers
 	public static void registerEntityAttributes() {
@@ -460,6 +468,7 @@ public class ModEntities {
 		FabricDefaultAttributeRegistry.register(ModEntities.VOID_HANGMAN, VoidHangmanEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.VOID_TWIN, VoidTwinEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.WATCHER, WatcherEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VINDICATOR, AscendedVindicatorEntity.createAttributes());
 	}
 
 	@SuppressWarnings("unchecked")
