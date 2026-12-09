@@ -18,6 +18,30 @@ import net.minecraft.world.item.Item;
 import net.minecraft.core.Holder;
 
 public class ModConstants {
+	public static final EntityType<?>[] corruptionImmuneEntities = {
+		ModEntities.CORRUPTED_BLAZE,
+		ModEntities.CORRUPTED_CREEPER,
+		ModEntities.CORRUPTED_SPIDER,
+		ModEntities.HOLLOWED_ALPHA_STEVE,
+		ModEntities.ZOMBIFIED_ALPHA_STEVE,
+		ModEntities.VOID_MAW,
+		ModEntities.NULL,
+		ModEntities.STARING_CAT,
+		ModEntities.STARING_DOG,
+		ModEntities.HOLLOW_KNIGHT,
+		EntityTypes.ILLUSIONER,
+		EntityTypes.VINDICATOR,
+		EntityTypes.PILLAGER,
+		EntityTypes.EVOKER,
+		EntityTypes.ZOMBIE,
+		EntityTypes.SKELETON,
+		EntityTypes.SKELETON_HORSE,
+		EntityTypes.ZOMBIE_HORSE,
+		EntityTypes.WITHER,
+		EntityTypes.WITHER_SKELETON,
+		EntityTypes.CREAKING
+	};
+
 	public static final Item[] littingItems = {
 		Items.FLINT_AND_STEEL, Items.FIRE_CHARGE, ModItems.CORRUPTED_FIRE_CHARGE
 	};
