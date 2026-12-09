@@ -1,0 +1,50 @@
+package net.balamah.voiddim.entity.custom;
+
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.illager.Vindicator;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.Level;
+
+public class AscendedVindicatorEntity extends Vindicator {
+	public AscendedVindicatorEntity(EntityType<? extends Vindicator> type, Level level) {
+		super(type, level);
+	}
+
+	public static AttributeSupplier.Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+			.add(Attributes.MOVEMENT_SPEED, 0.35F)
+			.add(Attributes.FOLLOW_RANGE, 25.0)
+			.add(Attributes.MAX_HEALTH, 35.0)
+			.add(Attributes.ATTACK_DAMAGE, 10.0);
+	}
+
+	@Override
+	public boolean isCaptain() {
+		return true;
+	}
+
+	@Override
+	protected void populateDefaultEquipmentSlots(
+		final RandomSource random, final DifficultyInstance difficulty
+	) {
+		if (this.getCurrentRaid() == null) {
+			this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_AXE));
+		}
+
+		this.setItemSlot(
+			EquipmentSlot.HEAD,
+			Raid.getOminousBannerInstance(
+				this.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)
+			)
+		);
+	}
+}

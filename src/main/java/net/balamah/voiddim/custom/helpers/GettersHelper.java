@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 
 import net.balamah.voiddim.VoidDimension;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -147,5 +148,11 @@ public class GettersHelper {
 		}
 
 		return itemArray;
+	}
+
+	public static ModelLayerLocation getModelLayerLocation(String name) {
+		return new ModelLayerLocation(
+			Identifier.fromNamespaceAndPath(VoidDimension.MOD_ID, name), "main"
+		);
 	}
 }
