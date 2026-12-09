@@ -24,7 +24,7 @@ public class AscendedVindicatorEntity extends Vindicator {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-			.add(Attributes.MOVEMENT_SPEED, 0.35F)
+			.add(Attributes.MOVEMENT_SPEED, 0.40F)
 			.add(Attributes.FOLLOW_RANGE, 25.0)
 			.add(Attributes.MAX_HEALTH, 35.0)
 			.add(Attributes.ATTACK_DAMAGE, 10.0);
