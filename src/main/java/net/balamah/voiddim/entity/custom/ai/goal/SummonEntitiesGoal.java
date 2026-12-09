@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.balamah.voiddim.entity.ModEntityStatuses;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Entity>
 	extends TickingGoal<E>
@@ -72,7 +72,7 @@ public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Enti
 	}
 
 	protected double getSideCoordinate() {
-		switch (McCodeHelper.getHorizontalFacing(this.entity)) {
+		switch (GettersHelper.getHorizontalFacing(this.entity)) {
 			case NORTH:
 			case SOUTH:
 				return this.entity.getX();

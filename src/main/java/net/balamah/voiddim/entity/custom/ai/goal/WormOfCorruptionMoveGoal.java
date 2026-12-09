@@ -4,7 +4,7 @@ import net.balamah.voiddim.entity.custom.ai.goal.base.OneShotDamageGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.StationaryAttackUser;
 import net.balamah.voiddim.entity.ModEntityStatuses;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -42,11 +42,11 @@ public class WormOfCorruptionMoveGoal<T extends CorruptedHostileEntity & Station
 		if (target == null) return false;
 
 		BlockPos blockPos = this.entity.blockPosition().below();
-		Block block = McCodeHelper.getBlock(this.entity.level(), blockPos);
+		Block block = GettersHelper.getBlock(this.entity.level(), blockPos);
 
 		return this.entity.distanceTo(target) > 1 &&
 			   this.entity.attackCount == this.maxAttackCountBeforeMoving &&
-			   McCodeHelper.isBlockReplaceable(block)
+			   ConditionsHelper.isBlockReplaceable(block)
 			   ;
 	}
 

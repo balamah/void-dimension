@@ -1,5 +1,8 @@
 package net.balamah.voiddim.custom;
 
+import net.balamah.voiddim.custom.helpers.ActionsHelper;
+import net.balamah.voiddim.custom.helpers.ConditionsHelper;
+import net.balamah.voiddim.custom.helpers.ModConstants;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.entity.custom.VoidSphereEntity;
 import net.balamah.voiddim.entity.custom.base.BossEntity;
@@ -70,156 +73,6 @@ import java.util.List;
 import java.util.Map;
 
 public class McCodeHelper {
-	public static final Item[] littingItems = {
-		Items.FLINT_AND_STEEL, Items.FIRE_CHARGE, ModItems.CORRUPTED_FIRE_CHARGE
-	};
-
-	public static final Map<EntityType<?>, EntityType<?>> entityCorruptionMap =
-		new HashMap<EntityType<?>, EntityType<?>>();
-
-	public static final Map<EntityType<?>, EntityType<?>> entityCorruptionAscensionMap =
-		new HashMap<EntityType<?>, EntityType<?>>();
-
-	public static final List<Holder<MobEffect>> shockWaveEffects = List.of(
-		MobEffects.SLOWNESS,
-		MobEffects.BLINDNESS,
-		MobEffects.WEAKNESS
-	);
-
-	public static final List<Block> dangerousBlocks = List.of(
-		Blocks.AIR, Blocks.LAVA, Blocks.COBWEB
-	);
-
-	public static Block[] irreplaceableBlocks = {
-		Blocks.BEDROCK, Blocks.OBSIDIAN, Blocks.AIR
-	};
-
-	static {
-		entityCorruptionMap.put(EntityTypes.VILLAGER, EntityTypes.PILLAGER);
-		entityCorruptionMap.put(EntityTypes.SPIDER, ModEntities.CORRUPTED_SPIDER);
-		entityCorruptionMap.put(EntityTypes.CREEPER, ModEntities.CORRUPTED_CREEPER);
-		entityCorruptionMap.put(EntityTypes.BLAZE, ModEntities.CORRUPTED_BLAZE);
-		entityCorruptionMap.put(EntityTypes.CAT, ModEntities.STARING_CAT);
-		entityCorruptionMap.put(EntityTypes.WOLF, ModEntities.WEREWOLF);
-		entityCorruptionMap.put(EntityTypes.ENDERMAN, ModEntities.CORRUPTED_STALKER);
-		entityCorruptionMap.put(EntityTypes.IRON_GOLEM, ModEntities.SHATTERED_SENTINEL_MASTER);
-		entityCorruptionMap.put(EntityTypes.PHANTOM, ModEntities.VOID_MAW);
-
-		entityCorruptionAscensionMap.put(ModEntities.CORRUPTED_STALKER, ModEntities.VOID_HARBINGER);
-		entityCorruptionAscensionMap.put(ModEntities.SHATTERED_SENTINEL, ModEntities.SHATTERED_SENTINEL_MASTER);
-		entityCorruptionAscensionMap.put(ModEntities.CORRUPTED_PLAYER, ModEntities.AGGRESSIVE_NULL);
-		entityCorruptionAscensionMap.put(ModEntities.AGGRESSIVE_NULL, ModEntities.VOID_BOUND_SERVANT);
-		entityCorruptionAscensionMap.put(ModEntities.GHOST, ModEntities.VOID_HANGMAN);
-		entityCorruptionAscensionMap.put(ModEntities.VOID_HANGMAN, ModEntities.EYE_BRIGHT);
-		entityCorruptionAscensionMap.put(EntityTypes.CREAKING, ModEntities.UNKNOWN_ONE);
-	}
-
-	public static Direction getHorizontalFacing(Entity entity) {
-		float yaw = entity.getYRot() % 360;
-		if (yaw < 0) yaw += 360;
-
-		if (yaw >= 135 && yaw < 225) return Direction.NORTH;
-		if (yaw >= 45 && yaw < 135) return Direction.WEST;
-		if (yaw >= 225 && yaw < 315) return Direction.EAST;
-
-		return Direction.SOUTH;
-	}
-
-	public static ServerBossEvent getBossBar(Component text, BossBarColor color) {
-		return new ServerBossEvent(
-			UUID.randomUUID(), text, color, BossEvent.BossBarOverlay.PROGRESS
-		);
-	}
-
-	public static boolean isBlockReplaceable(Block block) {
-		for (Block element : irreplaceableBlocks) {
-			if (block == element) return false;
-		}
-
-		return true;
-	}
-
-	public static BlockPos getBlockPosUnderEntity(Entity entity, int iteration) {
-		int j = Mth.floor(entity.getX() + (iteration % 2 * 2 - 1) * 0.25F);
-		int k = Mth.floor(entity.getY()) - 1;
-		int l = Mth.floor(entity.getZ() + (iteration / 2 % 2 * 2 - 1) * 0.25F);
-
-		return new BlockPos(j, k, l);
-	}
-
-	public static Block getBlock(Level world, BlockPos blockPos) {
-		return world.getBlockState(blockPos).getBlock();
-	}
-
-	public static Block getBlock(Level world, int x, int y, int z) {
-		BlockPos blockPos = new BlockPos(x, y, z);
-
-		return world.getBlockState(blockPos).getBlock();
-	}
-
-	// TODO: Fix air block obtaining
-	public static BlockPos getRandomBlockRightOf(Entity entity, int distance, int range) {
-		Level world = entity.level();
-		Direction facing = entity.getDirection();
-
-		Direction right = switch (facing) {
-			case NORTH -> Direction.EAST;
-			case EAST -> Direction.SOUTH;
-			case SOUTH -> Direction.WEST;
-			case WEST -> Direction.NORTH;
-			default -> Direction.EAST;
-		};
-
-		BlockPos base = entity.blockPosition();
-
-		RandomSource random = entity.level().getRandom();
-		int dx = right.getStepX() * distance + random.nextIntBetweenInclusive(-range, range);
-		int dz = right.getStepZ() * distance + random.nextIntBetweenInclusive(-range, range);
-
-		BlockPos.MutableBlockPos mutable = getMutableCoordinate(world, dx, dx, dz, false);
-		BlockState blockStateMutable = world.getBlockState(mutable);
-		if (!blockStateMutable.is(BlockTags.BLOCKS_MOTION)) {
-			return base.offset(dx, 0, dz);
-		}
-
-		return mutable;
-	}
-
-	@SuppressWarnings("deprecation")
-	public static @Nullable BlockPos.MutableBlockPos getMutableCoordinate(
-		Level world, double x, double y, double z, boolean ignoreLimitPredicate
-	) {
-		BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos(x, y, z);
-		double startingCoordinate = mutable.getY();
-
-		while (mutable.getY() > world.getMinY() &&
-			   !world.getBlockState(mutable).is(BlockTags.BLOCKS_MOTION)
-		) {
-			double heightDifference = startingCoordinate - mutable.getY();
-
-			if (heightDifference < 30 || ignoreLimitPredicate) {
-				mutable.move(Direction.DOWN);
-			} else {
-				return null;
-			}
-		}
-
-		return mutable;
-	}
-
-	public static boolean isTargetVisible(LivingEntity attacker, LivingEntity target) {
-		Vec3 from = attacker.getEyePosition();
-		Vec3 to = target.getEyePosition();
-
-		ClipContext context = new ClipContext(
-				from, to, ClipContext.Block.COLLIDER,
-				ClipContext.Fluid.NONE, attacker);
-
-		HitResult result = attacker.level().clip(context);
-
-		return result.getType() == HitResult.Type.MISS;
-	}
-
 	public static void disableShield(Player target) {
 		if (!target.isBlocking()) {
 			return;
@@ -250,79 +103,6 @@ public class McCodeHelper {
 		Entity entity, Holder.Reference<SoundEvent> sound
 	) {
 		playSoundFromEntity(entity, sound.value());
-	}
-
-	public static boolean shouldTeleportTo(Entity entity, LivingEntity target) {
-		if (target == null) {
-			return false;
-		}
-
-		Level world = entity.level();
-
-		BlockPos blockPos = entity.blockPosition();
-		int y = blockPos.getY();
-
-		BlockPos underEntity = blockPos.below();
-		Block blockUnderEntity = world.getBlockState(underEntity).getBlock();
-
-		/**
-		 * Blocks.AIR is included in {@link #dangerousBlocks} to prevent hit combos.
-		 * Which makes fights with the entity better
-		 */
-		if (dangerousBlocks.contains(blockUnderEntity) || target.getY() > y ||
-			target.distanceTo(entity) > 10
-		) {
-			return true;
-		}
-
-		for (int i = 1; i <= 10; i++) {
-			int selectedY = y - i;
-
-			BlockPos selectedPos = new BlockPos(blockPos.getX(), selectedY, blockPos.getZ());
-			Block selectedBlock = McCodeHelper.getBlock(entity.level(), selectedPos);
-
-			if (!dangerousBlocks.contains(selectedBlock)) {
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	public static boolean isTeleportationSafe(
-		Entity entity, double targetY, double x, double y, double z
-	) {
-		BlockPos.MutableBlockPos groundPosition = getMutableCoordinate(
-			entity.level(), x, y, z, false
-		);
-		if (groundPosition == null) {
-			return false;
-		}
-
-		Block groundBlock = entity.level().getBlockState(groundPosition).getBlock();
-		return !dangerousBlocks.contains(groundBlock) &&
-			groundPosition.getY() + 1 >= targetY;
-	}
-
-	public static Goal getTargetGoal(Mob entity, Class<?> entityTarget) {
-		return new NearestAttackableTargetGoal(
-			entity, entityTarget, 10, true, false,
-			(target, world) -> Math.abs(target.getY() - target.getY()) <= 25.0
-		);
-	}
-
-	/**
-	 * @param potionType {Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION}
-	 * @param potionId an id from an attribute in ModPotions
-	 */
-	public static ItemStack getPotionItemStack(Item potionType, String potionId) {
-		ResourceKey<Potion> potionRegistryKey = ResourceKey.create(
-			Registries.POTION, Identifier.fromNamespaceAndPath(VoidDimension.MOD_ID, potionId)
-		);
-
-		return PotionContents.createItemStack(
-			potionType, BuiltInRegistries.POTION.getOrThrow(potionRegistryKey)
-		);
 	}
 
 	/**
@@ -358,11 +138,11 @@ public class McCodeHelper {
 			);
 
 		for (LivingEntity target : entities) {
-			if (target instanceof BossEntity || !McCodeHelper.isTargetVisible(entity, target)) {
+			if (target instanceof BossEntity || !ConditionsHelper.isTargetVisible(entity, target)) {
 				continue;
 			}
 
-			for (Holder<MobEffect> effect : shockWaveEffects) {
+			for (Holder<MobEffect> effect : ModConstants.shockWaveEffects) {
 				int amplifier = (effect != MobEffects.WEAKNESS) ? 2 : 0;
 				target.addEffect(new MobEffectInstance(effect, effectsDuration, amplifier));
 				target.hurtServer(world, ModDamageSources.shockWave(world), 15f);
@@ -386,7 +166,7 @@ public class McCodeHelper {
 
 			stack.hurtAndBreak(150, player, slot);
 
-			McCodeHelper.playSoundFromEntity(target, SoundEvents.SHIELD_BREAK);
+			ActionsHelper.playSoundFromEntity(target, SoundEvents.SHIELD_BREAK);
 		}
 	}
 
@@ -417,25 +197,6 @@ public class McCodeHelper {
 	                player.sendSystemMessage(Component.literal(message));
 	            }
 	        }
-	}
-
-	public static boolean isPlayerInSurvival(LivingEntity entity) {
-		if (!(entity instanceof ServerPlayer playerEntity)) {
-			return true;
-		}
-
-		GameType gamemode = playerEntity.gameMode.getGameModeForPlayer();
-		return gamemode == GameType.SURVIVAL || gamemode == GameType.ADVENTURE;
-	}
-
-	public static List<ItemStack> getInventoryArray(Inventory inventory) {
-		List<ItemStack> itemArray = List.of();
-
-		for (int i = 0; i < inventory.getContainerSize(); i++) {
-			itemArray.add(inventory.getItem(i));
-		}
-
-		return itemArray;
 	}
 
 	@SuppressWarnings("unchecked")

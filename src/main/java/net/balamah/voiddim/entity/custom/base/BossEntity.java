@@ -1,6 +1,6 @@
 package net.balamah.voiddim.entity.custom.base;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 
 public class BossEntity extends CorruptedHostileEntity {
 	protected ServerBossEvent bossBar =
-		McCodeHelper.getBossBar(this.getDisplayName(), BossEvent.BossBarColor.WHITE);
+		GettersHelper.getBossBar(this.getDisplayName(), BossEvent.BossBarColor.WHITE);
 
 	public BossEntity(EntityType<? extends Monster> entityType, Level world) {
 		super(entityType, world);

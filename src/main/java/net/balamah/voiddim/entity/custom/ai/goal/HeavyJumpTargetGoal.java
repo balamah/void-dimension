@@ -4,7 +4,7 @@ import net.balamah.voiddim.entity.custom.ai.goal.base.TickingGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.balamah.voiddim.entity.custom.Entity303;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public class HeavyJumpTargetGoal<T extends Entity303> extends TickingGoal<T> {
 	protected boolean jumpedPredicate;
@@ -56,7 +56,7 @@ public class HeavyJumpTargetGoal<T extends Entity303> extends TickingGoal<T> {
 		super.tick();
 
 		if (this.entity.getY() == this.ytarget) {
-			McCodeHelper.createShockWave((ServerLevel) this.world, entity, 25f, 60);
+			ActionsHelper.createShockWave((ServerLevel) this.world, entity, 25f, 60);
 
 			this.jumpedPredicate = true;
 		}

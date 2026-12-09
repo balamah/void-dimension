@@ -1,6 +1,6 @@
 package net.balamah.voiddim.entity.custom;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,7 +31,7 @@ public class CorruptedSpiderEntity extends Spider {
 			target instanceof Player playerEntity &&
 			this.level() instanceof ServerLevel serverWorld
 		) {
-			McCodeHelper.disableShield(playerEntity);
+			ActionsHelper.disableShield(playerEntity);
 		}
 
 		return hit;

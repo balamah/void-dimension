@@ -3,7 +3,7 @@ package net.balamah.voiddim.entity.custom.ai.goal;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
@@ -31,7 +31,7 @@ public class StayOnHomeBlockGoal extends RandomStrollGoal {
 	public boolean canUse() {
 		Level world = this.mob.level();
 			
-		if (McCodeHelper.getBlock(world, this.mob.getOnPos()) == this.homeBlock) {
+		if (GettersHelper.getBlock(world, this.mob.getOnPos()) == this.homeBlock) {
 			return false;
 		}
 

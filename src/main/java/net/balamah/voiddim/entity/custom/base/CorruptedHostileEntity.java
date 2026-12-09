@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 
 import net.balamah.voiddim.entity.custom.ai.goal.ModNearestEntityTargetGoal;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.block.ModBlocks;
 
 public abstract class CorruptedHostileEntity extends ModHostileEntity {
@@ -19,9 +19,9 @@ public abstract class CorruptedHostileEntity extends ModHostileEntity {
 	}
 
 	public void corruptBlock(Level world, BlockPos blockPos) {
-		Block block = McCodeHelper.getBlock(world, blockPos);
+		Block block = GettersHelper.getBlock(world, blockPos);
 
-		if (McCodeHelper.isBlockReplaceable(block)) {
+		if (ConditionsHelper.isBlockReplaceable(block)) {
 			world.setBlockAndUpdate(blockPos, ModBlocks.CORRUPT_BLOCK.defaultBlockState());
 		}
 	}

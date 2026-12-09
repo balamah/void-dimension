@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.ShootVengefulSpiritGoal;
 import net.balamah.voiddim.entity.custom.base.ModHostileEntity;
@@ -143,10 +143,10 @@ public class HollowKnightEntity extends ModHostileEntity {
 	@Override
 	protected void initTargets() {
 		this.targetSelector.addGoal(
-			0, McCodeHelper.getTargetGoal(this, CorruptedWarriorEntity.class)
+			0, GettersHelper.getTargetGoal(this, CorruptedWarriorEntity.class)
 		);
 
-		this.targetSelector.addGoal(1, McCodeHelper.getTargetGoal(this, Player.class));
+		this.targetSelector.addGoal(1, GettersHelper.getTargetGoal(this, Player.class));
 	}
 
 	@Override

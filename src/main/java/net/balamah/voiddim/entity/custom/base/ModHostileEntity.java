@@ -24,7 +24,7 @@ import java.util.Random;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.NearestPlayerTargetGoal;
 import net.balamah.voiddim.entity.custom.ai.goal.VoidHostileEntityAttackGoal;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public abstract class ModHostileEntity extends Monster {
 	public boolean breaksShield = false;
@@ -71,7 +71,7 @@ public abstract class ModHostileEntity extends Monster {
 			this.level() instanceof ServerLevel &&
 			this.breaksShield
 		) {
-			McCodeHelper.disableShield(playerEntity);
+			ActionsHelper.disableShield(playerEntity);
 		}
 
 		if (hit) {

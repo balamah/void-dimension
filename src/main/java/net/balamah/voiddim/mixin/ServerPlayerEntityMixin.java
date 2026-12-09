@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.Mixin;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModEffects;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.entity.custom.CorruptedPlayerEntity;
@@ -29,7 +29,7 @@ public class ServerPlayerEntityMixin implements VoidPrayerDataAccess {
 	protected void spawnCorruptedPlayer(DamageSource source, CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer)(Object)this;
 
-		if (player.hasEffect(ModEffects.CORRUPTION) && McCodeHelper.isPlayerInSurvival(player)) {
+		if (player.hasEffect(ModEffects.CORRUPTION) && ConditionsHelper.isPlayerInSurvival(player)) {
 			CorruptedPlayerEntity corruptedPlayer =
 				new CorruptedPlayerEntity(ModEntities.CORRUPTED_PLAYER, player.level());
 
