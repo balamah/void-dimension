@@ -15,6 +15,7 @@ import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.level.Level;
 import net.balamah.voiddim.entity.custom.AscendedPillagerEntity;
 
+// TODO: Decrease damage
 public class ModCrossbowItem extends CrossbowItem {
 	protected final float shootingPower;
 	private boolean startSoundPlayed = false;
