@@ -17,6 +17,8 @@ import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.entity.custom.base.CorruptedNeuteralEntity;
 import net.balamah.voiddim.event.custom.*;
 
+import java.util.Arrays;
+
 import net.balamah.voiddim.VoidDimension;
 
 public class ModEvents {
@@ -70,15 +72,19 @@ public class ModEvents {
 		});
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, victim) -> {
-				if (!(entity instanceof CorruptedHostileEntity ||
-					  entity instanceof CorruptedNeuteralEntity))
-				{
-					return;
-				}
+			if (!(entity instanceof CorruptedHostileEntity ||
+				Arrays.asList(ModConstants.corruptionImmuneEntities).contains(entity.getType()) 
+			)) {
+				return;
+			}
 
-				if (victim.getEntity() instanceof ServerPlayer player) {
-					CorruptedEntityKilledTracker.markKill(player);
-				}
+			/*
+			 * victim.getEntity() returns causing entity,
+			 * bad naming is mojang's fault, not mine
+			 */
+			if (victim.getEntity() instanceof ServerPlayer player) {
+				CorruptedEntityKilledTracker.markKill(player);
+			}
 		});
 
 		// TODO: For pashaaaon: create event for the wind changing
