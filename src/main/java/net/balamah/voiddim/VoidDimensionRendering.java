@@ -167,7 +167,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<AscendedVindicatorEntity>(ModEntities.ASCENDED_VINDICATOR,
 								  GettersHelper.getModelLayerLocation("ascended_vindicator"),
 								  IllagerModel.createBodyLayer(),
-								  AscendedVindicatorRenderer::new)
+								  AscendedVindicatorRenderer::new),
+				new EntitySpecs<AscendedPillagerEntity>(ModEntities.ASCENDED_PILLAGER,
+								  GettersHelper.getModelLayerLocation("ascended_pillager"),
+								  IllagerModel.createBodyLayer(),
+								  AscendedPillagerRenderer::new)
 				);
 
 
