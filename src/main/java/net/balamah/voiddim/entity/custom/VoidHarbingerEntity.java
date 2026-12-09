@@ -25,7 +25,7 @@ import net.balamah.voiddim.entity.custom.base.BossEntity;
 import net.balamah.voiddim.interfaces.TeleportUser;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.*;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.sound.ModSounds;
 
@@ -104,7 +104,7 @@ public class VoidHarbingerEntity extends BossEntity implements TeleportUser {
 			y = Math.max(entity.getY(), randomY);
 			z = this.getRandomCoordinate(this.getZ(), vec3d.z, teleportDiameter);
 
-			if (McCodeHelper.isTeleportationSafe(this, entity.getY(), x, y, z)) {
+			if (ConditionsHelper.isTeleportationSafe(this, entity.getY(), x, y, z)) {
 				return this.teleportTo(x, y, z, false);
 			}
 		}
@@ -113,7 +113,7 @@ public class VoidHarbingerEntity extends BossEntity implements TeleportUser {
 	}
 
 	public boolean teleportTo(double x, double y, double z, boolean ignoreLimitPredicate) {
-		BlockPos.MutableBlockPos mutable = McCodeHelper.getMutableCoordinate(
+		BlockPos.MutableBlockPos mutable = GettersHelper.getMutableCoordinate(
 			this.level(), x, y, z, ignoreLimitPredicate
 		);
 
@@ -151,7 +151,7 @@ public class VoidHarbingerEntity extends BossEntity implements TeleportUser {
 
 		if (!this.level().isClientSide() &&
 			this.teleportTicks <= 0 &&
-			McCodeHelper.shouldTeleportTo(this, this.getTarget())
+			ConditionsHelper.shouldTeleportTo(this, this.getTarget())
 		) {
 			this.teleportTo(this.getTarget());
 		}

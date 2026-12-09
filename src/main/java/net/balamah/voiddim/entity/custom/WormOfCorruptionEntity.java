@@ -21,7 +21,7 @@ import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.StationaryAttackUser;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.*;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.block.ModBlocks;
 import net.balamah.voiddim.sound.ModSounds;
@@ -86,10 +86,10 @@ public class WormOfCorruptionEntity extends CorruptedHostileEntity
 		if (!(this.level() instanceof ServerLevel serverWorld)) return;
 
 		for (int i = 0; i < 4; i++) {
-			BlockPos blockPos = McCodeHelper.getBlockPosUnderEntity(this, i);
-			Block block = McCodeHelper.getBlock(this.level(), blockPos);
+			BlockPos blockPos = GettersHelper.getBlockPosUnderEntity(this, i);
+			Block block = GettersHelper.getBlock(this.level(), blockPos);
 
-			if (McCodeHelper.isBlockReplaceable(block)) {
+			if (ConditionsHelper.isBlockReplaceable(block)) {
 				serverWorld.setBlockAndUpdate(blockPos, ModBlocks.CORRUPT_BLOCK.defaultBlockState());
 			}
 		}

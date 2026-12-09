@@ -3,7 +3,7 @@ package net.balamah.voiddim.entity.custom.ai.goal;
 import net.balamah.voiddim.entity.custom.ai.goal.base.SlowMovementGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.interfaces.DodgeAttackUser;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -123,7 +123,7 @@ public class DodgeAttackGoal<T extends CorruptedHostileEntity & DodgeAttackUser>
 
 			if (heightDifference < 30) {
 				mutable.move(Direction.DOWN);
-			} else if (heightDifference >= 30 || McCodeHelper.dangerousBlocks.contains(block)) {
+			} else if (heightDifference >= 30 || ModConstants.dangerousBlocks.contains(block)) {
 				return false;
 			}
 		}

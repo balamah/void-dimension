@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public abstract class AlphaSteveEntity extends SunBurningEntity {
 	protected int ticks;
@@ -33,8 +33,8 @@ public abstract class AlphaSteveEntity extends SunBurningEntity {
 	protected void registerGoals() {
 		this.goalSelector.addGoal(3, new RandomAttackGoal(this, 500));
 
-		this.targetSelector.addGoal(0, McCodeHelper.getTargetGoal(this, Player.class));
-		this.targetSelector.addGoal(2, McCodeHelper.getTargetGoal(this, AgeableMob.class));
+		this.targetSelector.addGoal(0, GettersHelper.getTargetGoal(this, Player.class));
+		this.targetSelector.addGoal(2, GettersHelper.getTargetGoal(this, AgeableMob.class));
 	}
 
 	@Override

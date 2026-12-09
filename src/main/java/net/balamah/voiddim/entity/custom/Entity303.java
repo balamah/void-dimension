@@ -6,7 +6,7 @@ import net.balamah.voiddim.interfaces.ShockWaveUser;
 import net.balamah.voiddim.interfaces.ShootLightningUser;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.*;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -98,8 +98,8 @@ public class Entity303 extends BossEntity
 		if (this.isSecondPhase()) {
 			BlockPos blockToCorruptPos = this.blockPosition().offset(0, -1, 0);
 			Level world = this.level();
-			Block blockToCorrupt = McCodeHelper.getBlock(world, blockToCorruptPos);
-			if (McCodeHelper.isBlockReplaceable(blockToCorrupt)) {
+			Block blockToCorrupt = GettersHelper.getBlock(world, blockToCorruptPos);
+			if (ConditionsHelper.isBlockReplaceable(blockToCorrupt)) {
 				this.corruptBlock(this.level(), blockToCorruptPos);
 			}
 		}
@@ -166,7 +166,7 @@ public class Entity303 extends BossEntity
 		if (this.level() instanceof ServerLevel serverWorld) {
 			int randomMessageIndex = this.random.nextInt(this.deathMessages.length);
 
-			McCodeHelper.sendMessageToNearbyPlayers(
+			ActionsHelper.sendMessageToNearbyPlayers(
 				serverWorld, this.position(), 10, this.deathMessages[randomMessageIndex]
 			);
 		}

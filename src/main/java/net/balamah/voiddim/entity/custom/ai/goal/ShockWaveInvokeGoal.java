@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.balamah.voiddim.entity.ModEntityStatuses;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public class ShockWaveInvokeGoal<T extends BossEntity & ShockWaveUser> extends SlowMovementGoal<T>
 {
@@ -61,7 +61,7 @@ public class ShockWaveInvokeGoal<T extends BossEntity & ShockWaveUser> extends S
 		}
 
 		if (this.tick == this.invocationTickCooldown) {
-			McCodeHelper.createShockWave(serverWorld, entity, radius, this.shockwaveEffectsDuration);
+			ActionsHelper.createShockWave(serverWorld, entity, radius, this.shockwaveEffectsDuration);
 		}
 	}
 

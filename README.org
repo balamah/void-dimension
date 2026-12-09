@@ -13,6 +13,7 @@
 - [[#project-structure][Project structure]]
   - [[#entry-point][Entry point]]
   - [[#mod-aspects][Mod aspects]]
+  - [[#helpers][Helpers]]
 - [[#sources][Sources]]
   - [[#sounds][Sounds]]
   - [[#textures][Textures]]
@@ -740,6 +741,14 @@ public static void registerModPotions() {
     buildRecipe(Potions.<BASE>, Item, POTION);
 }
 #+end_src
+
+** Helpers
+Repeating the code is very inefficient, therefore helpers were created.
+They are located in =src/main/java/net/balamah/voiddim/custom/helpers=.
+- ActionsHelper    :: actions for disabling shield, setting sign text, shockwave, ...
+- ConditionsHelper :: conditions for target visibility, safety of teleportation, ...
+- GettersHelper    :: getters for blocks, bossbars, facing, inventory array, ...
+- ModConstants     :: constants, such as immune to corruption entities, ...
 
 * Sources
 ** Sounds

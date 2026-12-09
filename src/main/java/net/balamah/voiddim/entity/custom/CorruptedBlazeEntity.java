@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.balamah.voiddim.particle.ModParticleTypes;
 import net.balamah.voiddim.entity.custom.ai.goal.*;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.sound.ModSounds;
 
 public class CorruptedBlazeEntity extends Blaze {
@@ -87,7 +87,7 @@ public class CorruptedBlazeEntity extends Blaze {
 		boolean hit = super.doHurtTarget(world, target);
 
 		if (hit && (target instanceof Player playerEntity)) {
-			McCodeHelper.disableShield(playerEntity);
+			ActionsHelper.disableShield(playerEntity);
 		}
 
 		return hit;

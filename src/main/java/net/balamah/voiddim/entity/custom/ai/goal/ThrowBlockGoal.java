@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.balamah.voiddim.VoidDimension;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public class ThrowBlockGoal<T extends CorruptedHostileEntity & ThrowBlockUser>
 	extends SlowMovementGoal<T>
@@ -74,7 +74,7 @@ public class ThrowBlockGoal<T extends CorruptedHostileEntity & ThrowBlockUser>
 
 		if (this.tick == this.executionTick) {
 			LivingEntity target = this.entity.getTarget();
-			BlockPos blockPos = McCodeHelper.getRandomBlockRightOf(entity, 4, 0);
+			BlockPos blockPos = GettersHelper.getRandomBlockRightOf(entity, 4, 0);
 
 			this.throwBlock(serverWorld, blockPos, target);
 		}
@@ -122,7 +122,7 @@ public class ThrowBlockGoal<T extends CorruptedHostileEntity & ThrowBlockUser>
 
 	protected void breakBlock(Level world, BlockPos blockPos) {
 		world.destroyBlock(blockPos, false);
-		// McCodeHelper.playSound(
+		// ActionsHelper.playSound(
 		// 	world, SoundEvents.STONE_BREAK, blockPos.getCenter(), null, 1f, 1f
 		// );
 	}

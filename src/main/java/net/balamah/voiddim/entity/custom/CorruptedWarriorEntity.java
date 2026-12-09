@@ -28,7 +28,7 @@ import net.balamah.voiddim.interfaces.TeleportUser;
 import net.balamah.voiddim.sound.ModSounds;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.*;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntities;
 
 public class CorruptedWarriorEntity extends BossEntity
@@ -179,7 +179,7 @@ public class CorruptedWarriorEntity extends BossEntity
 			y = Math.max(entity.getY(), randomY);
 			z = this.getRandomCoordinate(this.getZ(), vec3d.z, teleportDiameter);
 
-			if (McCodeHelper.isTeleportationSafe(this, entity.getY(), x, y, z)) {
+			if (ConditionsHelper.isTeleportationSafe(this, entity.getY(), x, y, z)) {
 				return this.teleportTo(x, y, z, false);
 			}
 		}
@@ -192,7 +192,7 @@ public class CorruptedWarriorEntity extends BossEntity
 			return false;
 		}
 
-		BlockPos.MutableBlockPos mutable = McCodeHelper.getMutableCoordinate(
+		BlockPos.MutableBlockPos mutable = GettersHelper.getMutableCoordinate(
 			this.level(),
 			x, y, z, ignoreLimitPredicate
 		);
@@ -225,7 +225,7 @@ public class CorruptedWarriorEntity extends BossEntity
 	protected void initTargets() {
 		super.initTargets();
 
-		this.targetSelector.addGoal(1, McCodeHelper.getTargetGoal(this, HollowKnightEntity.class));
+		this.targetSelector.addGoal(1, GettersHelper.getTargetGoal(this, HollowKnightEntity.class));
 	}
 
 	@Override

@@ -11,7 +11,7 @@ import net.minecraft.util.Mth;
 import net.balamah.voiddim.world.dimension.ModDimensions;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.balamah.voiddim.custom.CorruptedEntityKilledTracker;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModEffects;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.entity.custom.base.CorruptedNeuteralEntity;
@@ -38,7 +38,7 @@ public class ModEvents {
 
 			int lightLevel = world.getMaxLocalRawBrightness(pos);
 			if (lightLevel == 0 && world.dimension() == ModDimensions.VOID_WORLD &&
-				McCodeHelper.isPlayerInSurvival(entity)
+				ConditionsHelper.isPlayerInSurvival(entity)
 			) {
 				entity.addEffect(new MobEffectInstance(ModEffects.CORRUPTION, 10, 1));
 
@@ -57,14 +57,14 @@ public class ModEvents {
 			}
 				
 			if (entity.hasEffect(ModEffects.CORRUPTION)) {
-				McCodeHelper.spawnEntityAccordingMap(
-					world, entityBlockPos, entity, McCodeHelper.entityCorruptionMap 
+				ActionsHelper.spawnEntityAccordingMap(
+					world, entityBlockPos, entity, ModConstants.entityCorruptionMap
 				);
 			}
 
 			if (entity.hasEffect(ModEffects.CORRUPTION_ASCENSION)) {
-				McCodeHelper.spawnEntityAccordingMap(
-					world, entityBlockPos, entity, McCodeHelper.entityCorruptionAscensionMap 
+				ActionsHelper.spawnEntityAccordingMap(
+					world, entityBlockPos, entity, ModConstants.entityCorruptionAscensionMap
 				);
 			}
 		});

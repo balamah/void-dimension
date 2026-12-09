@@ -3,7 +3,7 @@ package net.balamah.voiddim.entity.custom.base;
 import java.util.List;
 
 import net.balamah.voiddim.entity.custom.BedrockBombEntity;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModEffects;
 import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.server.level.ServerLevel;
@@ -110,7 +110,7 @@ public abstract class StaringEntity extends SunBurningEntity {
 
 	@Override
 	protected void registerGoals() {
-		this.targetSelector.addGoal(0, McCodeHelper.getTargetGoal(this, Player.class));
+		this.targetSelector.addGoal(0, GettersHelper.getTargetGoal(this, Player.class));
 
 		this.goalSelector.addGoal(0, new LookAtPlayerGoal(this, Player.class, 100.0F));
 	}

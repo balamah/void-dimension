@@ -3,7 +3,7 @@ package net.balamah.voiddim.block.custom;
 import java.util.Arrays;
 
 import net.balamah.voiddim.block.ModBlocks;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -30,7 +30,7 @@ public class DimmedTorchBlock extends BaseTorchBlock {
 		Player player, InteractionHand hand, BlockHitResult hitResult
 	) {
 		Item item = itemStack.getItem();
-		boolean tryingToLit = Arrays.asList(McCodeHelper.littingItems).contains(item);
+		boolean tryingToLit = Arrays.asList(ModConstants.littingItems).contains(item);
 
 		if (tryingToLit) {
 			level.setBlockAndUpdate(pos, this.getFutureBlockState(state));

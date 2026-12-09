@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.balamah.voiddim.entity.custom.ai.goal.base.TickingGoal;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 public class RandomPlaceSignsGoal<T extends CorruptedHostileEntity> extends TickingGoal<T> {
 	protected boolean placedSigns;
@@ -60,7 +60,7 @@ public class RandomPlaceSignsGoal<T extends CorruptedHostileEntity> extends Tick
 
 		for (int i = 0; i < signCount; i++) {
 			BlockPos tableBlockPos = this.getRandomBlockPos(this.world, this.maxPlacingRadius);
-			if (!(McCodeHelper.getBlock(world, tableBlockPos).defaultBlockState().isAir())) {
+			if (!(GettersHelper.getBlock(world, tableBlockPos).defaultBlockState().isAir())) {
 				continue;
 			}
 
@@ -71,7 +71,7 @@ public class RandomPlaceSignsGoal<T extends CorruptedHostileEntity> extends Tick
 				continue;
 			}
 
-			McCodeHelper.setSignText(signBlockEntity, this.signLines);
+			ActionsHelper.setSignText(signBlockEntity, this.signLines);
 
 			this.placedSigns = true;
 		}

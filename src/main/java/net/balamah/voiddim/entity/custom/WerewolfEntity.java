@@ -2,7 +2,7 @@ package net.balamah.voiddim.entity.custom;
 
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.balamah.voiddim.entity.ModEntityStatuses;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -46,7 +46,7 @@ public class WerewolfEntity extends CorruptedHostileEntity {
 		if (world.getRandom().nextFloat() < 0.15f &&
 			target instanceof Player playerEntity
 		) {
-			McCodeHelper.disableShield(playerEntity);
+			ActionsHelper.disableShield(playerEntity);
 
 			status = ModEntityStatuses.BREAK_SHIELD;
 		}

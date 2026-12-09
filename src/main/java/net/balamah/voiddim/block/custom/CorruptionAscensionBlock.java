@@ -1,6 +1,6 @@
 package net.balamah.voiddim.block.custom;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -23,7 +23,7 @@ public class CorruptionAscensionBlock extends CorruptBlock {
 		}
 
 		Holder<MobEffect> effect;
-		boolean isAscendable = McCodeHelper.entityCorruptionAscensionMap.containsKey(
+		boolean isAscendable = ModConstants.entityCorruptionAscensionMap.containsKey(
 			livingEntity.getType()
 		);
 

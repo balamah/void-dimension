@@ -15,7 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 
 import java.util.Random;
@@ -164,7 +164,7 @@ public class MagnetTargetGoal<T extends CorruptedHostileEntity & MagnetTargetUse
 	}
 
 	protected void playSound(SoundEvent sound) {
-		McCodeHelper.playSound(
+		ActionsHelper.playSound(
 			this.world, sound, this.magnetBox.getCenter(), SoundSource.AMBIENT, 1, 1
 		);
 	}

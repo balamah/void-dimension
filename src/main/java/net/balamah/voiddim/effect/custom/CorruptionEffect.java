@@ -12,7 +12,7 @@ import net.minecraft.world.entity.monster.Enderman;
 
 import java.util.Arrays;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModDamageSources;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.effect.ModEffects;
@@ -63,7 +63,7 @@ public class CorruptionEffect extends MobEffect {
 		if (!(entity instanceof CorruptedHostileEntity) &&
 			!entity.hasEffect(ModEffects.DIVINE_PROTECTION) &&
 			!Arrays.asList(this.immuneEntities).contains(entity.getType()) &&
-			!McCodeHelper.entityCorruptionAscensionMap.containsKey(entity.getType())
+			!ModConstants.entityCorruptionAscensionMap.containsKey(entity.getType())
 		) {
 			DamageSource damageSource = ModDamageSources.corruption(world);
 			entity.hurtServer(world, damageSource, 8.0f * (amplifier + 1));

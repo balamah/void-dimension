@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.balamah.voiddim.entity.custom.Entity303;
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 
 import java.util.Random;
 
@@ -79,7 +79,7 @@ public class GroundCorruptionGoal<T extends Entity303> extends SlowMovementGoal<
 
 	protected void corruptBlocksUnderEntity() {
 		for (int i = 0; i < 4; i++) {
-			BlockPos blockPos = McCodeHelper.getBlockPosUnderEntity(this.entity, i);
+			BlockPos blockPos = GettersHelper.getBlockPosUnderEntity(this.entity, i);
 
 			this.entity.corruptBlock(this.world, blockPos);
 		}

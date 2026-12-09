@@ -2,7 +2,7 @@ package net.balamah.voiddim.entity.custom.ai.goal;
 
 import java.util.List;
 
-import net.balamah.voiddim.custom.McCodeHelper;
+import net.balamah.voiddim.custom.helpers.*;
 import net.balamah.voiddim.effect.ModDamageSources;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.base.SlowMovementGoal;
@@ -90,7 +90,7 @@ public class WindChangingScreamAttackGoal<T extends ModHostileEntity & ScreamAtt
 	protected boolean shouldIgnoreVictim(LivingEntity victim) {
 		return victim instanceof BossEntity ||
 				victim == this.entity ||
-				!McCodeHelper.isTargetVisible(entity, victim) ||
+				!ConditionsHelper.isTargetVisible(entity, victim) ||
 				victim.isBlocking();
 	}
 
