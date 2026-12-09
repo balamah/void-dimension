@@ -565,5 +565,35 @@
 				"volume": 0.2
 			}
 		]
+	},
+	"ascended_illager.ambient": {
+		"subtitle": "sound.void-dimension.ascended_illager.ambient",
+		"sounds": [
+			"void-dimension:ascended_illager/ambient_1",
+			"void-dimension:ascended_illager/ambient_2",
+			"void-dimension:ascended_illager/ambient_3",
+			"void-dimension:ascended_illager/ambient_4"
+		]
+	},
+	"ascended_illager.laugh": {
+		"subtitle": "sound.void-dimension.ascended_illager.laugh",
+		"sounds": [
+			"void-dimension:ascended_illager/laugh_1",
+			"void-dimension:ascended_illager/laugh_2"
+		]
+	},
+	"ascended_illager.damage": {
+		"subtitle": "sound.void-dimension.ascended_illager.damage",
+		"sounds": [
+			"void-dimension:ascended_illager/damage_1",
+			"void-dimension:ascended_illager/damage_2"
+		]
+	},
+	"ascended_illager.death": {
+		"subtitle": "sound.void-dimension.ascended_illager.death",
+		"sounds": [
+			"void-dimension:ascended_illager/death_1",
+			"void-dimension:ascended_illager/death_2"
+		]
 	}
 }

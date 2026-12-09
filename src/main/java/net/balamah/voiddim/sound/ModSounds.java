@@ -183,6 +183,12 @@ public class ModSounds {
 
 	public static final SoundEvent FACELESS_SCREAM = register("faceless.scream");
 
+	public static final SoundEvent ASCENDED_ILLAGER_AMBIENT =
+		register("ascended_illager.ambient");
+	public static final SoundEvent ASCENDED_ILLAGER_LAUGH = register("ascended_illager.laugh");
+	public static final SoundEvent ASCENDED_ILLAGER_DAMAGE = register("ascended_illager.damage");
+	public static final SoundEvent ASCENDED_ILLAGER_DEATH = register("ascended_illager.death");
+
 	public static void registerModSounds() {
 		VoidDimension.LOGGER.info("Registering mod sounds for " + VoidDimension.MOD_ID);
 	}
