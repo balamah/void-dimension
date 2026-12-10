@@ -38,8 +38,6 @@ public record ExampleEnchantment(LevelBasedValue amount) implements EnchantmentE
 	) {
 		serverLevel.addFreshEntity(new VoidHarbingerEntity(ModEntities.VOID_HARBINGER, serverLevel));
 		if (target instanceof LivingEntity victim) {
-			victim.discard();
-
 			if (context.owner() != null && context.owner() instanceof Player) {
 				float numStrikes = this.amount.calculate(level);
 

@@ -82,5 +82,8 @@ public class ModEvents {
 		});
 
 		// TODO: For pashaaaon: create event for the wind changing
+		WindServiceCallback.EVENT.register((direction, speed) -> {
+			// Wind logic
+		});
 	}
 }
