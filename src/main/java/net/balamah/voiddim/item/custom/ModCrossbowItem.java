@@ -10,12 +10,10 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.level.Level;
 import net.balamah.voiddim.entity.custom.AscendedPillagerEntity;
 
-// TODO: Decrease damage
 public class ModCrossbowItem extends CrossbowItem {
 	protected final float shootingPower;
 	private boolean startSoundPlayed = false;

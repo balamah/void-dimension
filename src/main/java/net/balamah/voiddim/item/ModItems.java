@@ -152,7 +152,7 @@ public class ModItems {
 	public static final Item OBSIDIAN_CROSSBOW =
 		register(
 			"obsidian_crossbow",
-			settings -> new ModCrossbowItem(settings, 14f),
+			settings -> new ModCrossbowItem(settings, 7f),
 			() -> new Item.Properties()
 				.stacksTo(1)
 				.durability(1000)
