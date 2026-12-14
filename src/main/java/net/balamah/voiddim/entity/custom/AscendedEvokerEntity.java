@@ -17,6 +17,7 @@ import net.balamah.voiddim.sound.ModSounds;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -35,6 +36,7 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 	 * which is private? I don't understand now, moreover i got
 	 * problems to solve in life
 	 */
+	@SuppressWarnings("unused")
 	private net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell currentSpell =
 		net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell.NONE;
 
@@ -94,6 +96,13 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 		return (this.level().isClientSide()) ?
 			this.entityData.get(DATA_SPELL_CASTING_ID) > 0 :
 			this.spellCastingTickCount > 0;
+	}
+
+	@Override
+	protected void defineSynchedData(Builder entityData) {
+		super.defineSynchedData(entityData);
+
+		entityData.define(DATA_SPELL_CASTING_ID, (byte)0);
 	}
 
 	@Override
