@@ -442,6 +442,14 @@ public class ModEntities {
 			.sized(0.6F, 2.0F)
 		);
 
+	public static final EntityType<AscendedIllusionerEntity> ASCENDED_ILLUSIONER =
+		register(
+			"ascended_illusioner",
+			AscendedIllusionerEntity.class,
+			EntityType.Builder.<AscendedIllusionerEntity>of(AscendedIllusionerEntity::new, MobCategory.MONSTER)
+			.sized(0.6F, 2.0F)
+		);
+
 	public static final EntityType<AscendedVexEntity> ASCENDED_VEX = register(
 		"ascended_vex",
 		AscendedVexEntity.class,
@@ -501,6 +509,7 @@ public class ModEntities {
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VINDICATOR, AscendedVindicatorEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_PILLAGER, AscendedPillagerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_EVOKER, AscendedEvokerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_ILLUSIONER, AscendedIllusionerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VEX, AscendedVexEntity.createAttributes());
 	}
 
