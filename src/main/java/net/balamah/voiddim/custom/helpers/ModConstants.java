@@ -19,6 +19,10 @@ import net.minecraft.core.Holder;
 
 public class ModConstants {
 	public static final EntityType<?>[] corruptionImmuneEntities = {
+		ModEntities.ASCENDED_PILLAGER,
+		ModEntities.ASCENDED_VINDICATOR,
+		ModEntities.ASCENDED_EVOKER,
+		ModEntities.ASCENDED_VEX,
 		ModEntities.CORRUPTED_BLAZE,
 		ModEntities.CORRUPTED_CREEPER,
 		ModEntities.CORRUPTED_SPIDER,

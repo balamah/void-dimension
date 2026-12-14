@@ -1,8 +1,11 @@
 package net.balamah.voiddim.entity.custom;
 
 import net.balamah.voiddim.entity.custom.ai.goal.crutches.*;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -10,6 +13,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -24,7 +29,7 @@ public class AscendedVexEntity extends Vex {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 			.add(Attributes.MAX_HEALTH, 14.0)
-			.add(Attributes.ATTACK_DAMAGE, 4.0);
+			.add(Attributes.ATTACK_DAMAGE, 9.0);
 	}
 
 	@Override
@@ -38,5 +43,13 @@ public class AscendedVexEntity extends Vex {
 		this.targetSelector.addGoal(2, new AscendedVexCopyOwnerTargetGoal(this));
 		this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AgeableMob.class, true));
+	}
+
+	@Override
+	protected void populateDefaultEquipmentSlots(
+		final RandomSource random, final DifficultyInstance difficulty
+	) {
+		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
+		this.setDropChance(EquipmentSlot.MAINHAND, 0.3F);
 	}
 }
