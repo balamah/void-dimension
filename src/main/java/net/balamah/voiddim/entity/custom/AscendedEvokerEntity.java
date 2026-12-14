@@ -11,8 +11,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.balamah.voiddim.entity.custom.ai.goal.AscendedVexSpawnGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.AttackSpellGoal;
 import net.balamah.voiddim.interfaces.AscendedIllagerSpellcaster;
 import net.balamah.voiddim.sound.ModSounds;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -21,9 +25,22 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell;
 
 public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpellcaster  {
+	protected int spellCastingTickCount = 0;
+
+	/*
+	 * My sanity is running low.
+	 * Why does using IllagerSpell results in using SpellcasterIllager.IllagerSpell,
+	 * which is private? I don't understand now, moreover i got
+	 * problems to solve in life
+	 */
+	private net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell currentSpell =
+		net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell.NONE;
+
+	private static final EntityDataAccessor<Byte> DATA_SPELL_CASTING_ID =
+		SynchedEntityData.defineId(AscendedEvokerEntity.class, EntityDataSerializers.BYTE);
+
 	public AscendedEvokerEntity(EntityType<? extends Evoker> type, Level level) {
 		super(type, level);
 	}
@@ -53,31 +70,30 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 
 	@Override
 	public void setSpellcastingTickCount(int ticks) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setSpellcastingTickCount'");
+		this.spellCastingTickCount = ticks;
 	}
 
 	@Override
-	public void getSpellcastingTickCount(int ticks) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getSpellcastingTickCount'");
+	public int getSpellcastingTickCount(int ticks) {
+		return this.spellCastingTickCount;
 	}
 
 	@Override
 	public SoundEvent getCastingSound() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getCastingSound'");
+		return ModSounds.ASCENDED_ILLAGER_LAUGH;
 	}
 
-	public void setSpell(IllagerSpell spell) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setSpell'");
+	@Override
+	public void setSpell(net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell spell) {
+		this.currentSpell = spell;
+		this.entityData.set(DATA_SPELL_CASTING_ID, (byte)spell.id);
 	}
 
 	@Override
 	public boolean isUsingSpell() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'isUsingSpell'");
+		return (this.level().isClientSide()) ?
+			this.entityData.get(DATA_SPELL_CASTING_ID) > 0 :
+			this.spellCastingTickCount > 0;
 	}
 
 	@Override
@@ -100,10 +116,9 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 	protected void registerGoals() {
 		super.registerGoals();
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		this.goalSelector.addGoal(1, new Evoker.EvokerCastingSpellGoal());
 		this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.6, 1.0));
 		this.goalSelector.addGoal(4, new AscendedVexSpawnGoal<>(this));
-		this.goalSelector.addGoal(5, new Evoker.EvokerAttackSpellGoal());
+		this.goalSelector.addGoal(5, new AttackSpellGoal<>(this));
 		this.goalSelector.addGoal(6, new Evoker.EvokerWololoSpellGoal());
 		this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6));
 		this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));

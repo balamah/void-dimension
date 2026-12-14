@@ -5,12 +5,14 @@ import java.util.function.IntFunction;
 import net.minecraft.util.ByIdMap;
 
 public enum IllagerSpell {
-	SUMMON_VEX(1, 0.7, 0.7, 0.8);
+	NONE(0, 0.0, 0.0, 0.0),
+	SUMMON_VEX(1, 0.7, 0.7, 0.8),
+	FANGS(2, 0.4, 0.3, 0.35);
 
 	private static final IntFunction<IllagerSpell> BY_ID =
 		ByIdMap.continuous(e -> e.id, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
 
-	private final int id;
+	public final int id;
 	private final double[] spellColor;
 
 	IllagerSpell(final int id, final double red, final double green, final double blue) {

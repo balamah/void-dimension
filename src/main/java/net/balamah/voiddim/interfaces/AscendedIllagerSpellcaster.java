@@ -5,7 +5,7 @@ import net.minecraft.sounds.SoundEvent;
 
 public interface AscendedIllagerSpellcaster {
 	public void setSpellcastingTickCount(int ticks);
-	public void getSpellcastingTickCount(int ticks);
+	public int getSpellcastingTickCount(int ticks);
 	public SoundEvent getCastingSound();
 	public void setSpell(IllagerSpell spell);
 	public boolean isUsingSpell();
