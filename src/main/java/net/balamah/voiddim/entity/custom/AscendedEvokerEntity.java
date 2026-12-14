@@ -27,7 +27,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 
-public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpellcaster  {
+public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpellcaster {
 	protected int spellCastingTickCount = 0;
 
 	/*

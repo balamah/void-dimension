@@ -1,0 +1,6 @@
+These are copied private subclasses of the standard entities, blame
+mojang for the bad code and not me.
+
+I needed to change one goal priority of the corrupted versions of
+vanilla mobs, but i couldn't because mojang likes to write private
+subclasses, which can be used only in the vanilla entity's class.

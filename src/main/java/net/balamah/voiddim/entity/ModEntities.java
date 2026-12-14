@@ -442,8 +442,22 @@ public class ModEntities {
 			.sized(0.6F, 2.0F)
 		);
 
-	// Looks bad, but it should be this way.
-	// Otherwise entities will not spawn on servers
+	public static final EntityType<AscendedVexEntity> ASCENDED_VEX = register(
+		"ascended_vex",
+		AscendedVexEntity.class,
+		EntityType.Builder.of(AscendedVexEntity::new, MobCategory.MONSTER)
+			.fireImmune()
+			.sized(0.4F, 0.8F)
+			.eyeHeight(0.51875F)
+			.passengerAttachments(0.7375F)
+			.ridingOffset(0.04F)
+			.clientTrackingRange(8)
+	);
+
+	/*
+	 * Looks bad, but it should be this way.
+	 * Otherwise entities will not spawn on servers
+	 */
 	public static void registerEntityAttributes() {
 		FabricDefaultAttributeRegistry.register(ModEntities.MANTIS, MantisEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.SNOWMAN, SnowmanEntity.createAttributes());
@@ -487,6 +501,7 @@ public class ModEntities {
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VINDICATOR, AscendedVindicatorEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_PILLAGER, AscendedPillagerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_EVOKER, AscendedEvokerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VEX, AscendedVexEntity.createAttributes());
 	}
 
 	@SuppressWarnings("unchecked")

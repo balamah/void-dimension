@@ -1,10 +1,9 @@
 package net.balamah.voiddim;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.monster.illager.IllagerModel;
+import net.minecraft.client.model.monster.vex.VexModel;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
@@ -175,7 +174,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<AscendedEvokerEntity>(ModEntities.ASCENDED_EVOKER,
 								  GettersHelper.getModelLayerLocation("ascended_evoker"),
 								  IllagerModel.createBodyLayer(),
-								  AscendedEvokerRenderer::new)
+								  AscendedEvokerRenderer::new),
+				new EntitySpecs<AscendedVexEntity>(ModEntities.ASCENDED_VEX,
+								  GettersHelper.getModelLayerLocation("ascended_vex"),
+								  VexModel.createBodyLayer(),
+								  AscendedVexRenderer::new)
 				);
 
 
