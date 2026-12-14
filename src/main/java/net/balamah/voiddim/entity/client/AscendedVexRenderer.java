@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.entity.state.VexRenderState;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
 public class AscendedVexRenderer extends MobRenderer<AscendedVexEntity, VexRenderState, VexModel> {
@@ -54,13 +53,6 @@ public class AscendedVexRenderer extends MobRenderer<AscendedVexEntity, VexRende
 		);
 
 		state.isCharging = entity.isCharging();
-	}
-
-	@Override
-	protected int getBlockLightLevel(
-		final AscendedVexEntity entity, final BlockPos blockPos
-	) {
-		return 0;
 	}
 
 	protected Identifier getTextureLocation(String name) {
