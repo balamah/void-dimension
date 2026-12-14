@@ -136,13 +136,14 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 		super.customServerAiStep(level);
 		
 		if (this.customSpellCastingTickCount > 0) {
-			this.customSpellCastingTickCount--;
+			if (--this.customSpellCastingTickCount == 0) {
+				this.setSpell(net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell.NONE);
+			}
 		}
 	}
 
 	@Override
 	protected void registerGoals() {
-		super.registerGoals();
 		this.goalSelector.addGoal(4, new AscendedVexSpawnGoal<>(this));
 		this.goalSelector.addGoal(5, new AttackSpellGoal<>(this));
 		this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.6, 1.0));

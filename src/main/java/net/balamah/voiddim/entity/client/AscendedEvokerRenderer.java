@@ -71,7 +71,7 @@ public class AscendedEvokerRenderer
         float partialTicks
     ) {
         super.extractRenderState(entity, state, partialTicks);
-        state.isCastingSpell = entity.isCastingSpell();
+		state.isCastingSpell = entity.isUsingSpell() || entity.isCastingSpell();
     }
 
     @Override

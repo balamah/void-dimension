@@ -39,7 +39,7 @@ public abstract class SpellcastGoal<T extends SpellcasterIllager & AscendedIllag
 		if (target == null || !target.isAlive()) {
 			return false;
 		} else {
-			return this.entity.isCastingSpell() ? false : this.entity.tickCount >= this.nextAttackTickCount;
+			return this.entity.isUsingSpell() ? false : this.entity.tickCount >= this.nextAttackTickCount;
 		}
 	}
 
