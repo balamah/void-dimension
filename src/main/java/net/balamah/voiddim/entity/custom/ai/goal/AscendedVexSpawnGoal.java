@@ -1,5 +1,7 @@
 package net.balamah.voiddim.entity.custom.ai.goal;
 
+import net.balamah.voiddim.entity.ModEntities;
+import net.balamah.voiddim.entity.custom.AscendedVexEntity;
 import net.balamah.voiddim.entity.custom.ai.goal.base.SpellcastGoal;
 import net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell;
 import net.balamah.voiddim.interfaces.AscendedIllagerSpellcaster;
@@ -8,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.scores.PlayerTeam;
 
-// TODO: Make AscendedVexSpawnGoal modular
 public class AscendedVexSpawnGoal<T extends SpellcasterIllager & AscendedIllagerSpellcaster>
 	extends SpellcastGoal<T>
 {
@@ -58,7 +58,7 @@ public class AscendedVexSpawnGoal<T extends SpellcasterIllager & AscendedIllager
 
 		for (int i = 0; i < 3; i++) {
 			BlockPos pos = this.entity.blockPosition().offset(-2 + this.entity.getRandom().nextInt(5), 1, -2 + this.entity.getRandom().nextInt(5));
-			Vex vex = EntityTypes.VEX.create(this.entity.level(), EntitySpawnReason.MOB_SUMMONED);
+			AscendedVexEntity vex = ModEntities.ASCENDED_VEX.create(this.entity.level(), EntitySpawnReason.MOB_SUMMONED);
 			if (vex != null) {
 				vex.snapTo(pos, 0.0F, 0.0F);
 				vex.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pos), EntitySpawnReason.MOB_SUMMONED, null);
