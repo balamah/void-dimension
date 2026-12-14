@@ -84,7 +84,12 @@ public class ModConstants {
 		entityCorruptionMap.put(EntityTypes.ENDERMAN, ModEntities.CORRUPTED_STALKER);
 		entityCorruptionMap.put(EntityTypes.IRON_GOLEM, ModEntities.SHATTERED_SENTINEL_MASTER);
 		entityCorruptionMap.put(EntityTypes.PHANTOM, ModEntities.VOID_MAW);
+		entityCorruptionMap.put(EntityTypes.ALLAY, EntityTypes.VEX);
 
+		entityCorruptionAscensionMap.put(EntityTypes.PILLAGER, ModEntities.ASCENDED_PILLAGER);
+		entityCorruptionAscensionMap.put(EntityTypes.VINDICATOR, ModEntities.ASCENDED_VINDICATOR);
+		entityCorruptionAscensionMap.put(EntityTypes.EVOKER, ModEntities.ASCENDED_EVOKER);
+		entityCorruptionAscensionMap.put(EntityTypes.VEX, ModEntities.ASCENDED_VEX);
 		entityCorruptionAscensionMap.put(ModEntities.CORRUPTED_STALKER, ModEntities.VOID_HARBINGER);
 		entityCorruptionAscensionMap.put(ModEntities.SHATTERED_SENTINEL, ModEntities.SHATTERED_SENTINEL_MASTER);
 		entityCorruptionAscensionMap.put(ModEntities.CORRUPTED_PLAYER, ModEntities.AGGRESSIVE_NULL);
