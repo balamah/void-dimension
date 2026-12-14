@@ -12,12 +12,15 @@ import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
 /*
  * Freaking mojang's code.
  * They made EvokerSummonSpellGoal and SpellcasterIllager.SpellcasterUseSpellGoal
- * freaking private subclasses, which makes it impossible to override some functionality easily.
+ * private subclasses, which makes it impossible to override entity's functionality easily.
  * Moreover those subclasses use restricted methods and attributes
  *
  * Therefore i copied their code here.
  * If you are a mojang's employee, please create a task to refactor the code,
- * you don't know how painful is it to modify your entities
+ * you don't know how painful is it to modify your entities.
+ *
+ * The reason for custom spell methods is SpellcasterIllager.IllagerSpell,
+ * which can't be used outside of the entity that extends SpellcasterIllager
  */
 public abstract class SpellcastGoal<T extends SpellcasterIllager & AscendedIllagerSpellcaster>
 	extends Goal

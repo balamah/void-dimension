@@ -18,17 +18,18 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
 
 public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpellcaster {
-	protected int spellCastingTickCount = 0;
+	protected int customSpellCastingTickCount = 0;
 
 	/*
 	 * My sanity is running low.
@@ -72,12 +73,12 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 
 	@Override
 	public void setSpellcastingTickCount(int ticks) {
-		this.spellCastingTickCount = ticks;
+		this.customSpellCastingTickCount = ticks;
 	}
 
 	@Override
 	public int getSpellcastingTickCount(int ticks) {
-		return this.spellCastingTickCount;
+		return this.customSpellCastingTickCount;
 	}
 
 	@Override
@@ -95,7 +96,16 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 	public boolean isUsingSpell() {
 		return (this.level().isClientSide()) ?
 			this.entityData.get(DATA_SPELL_CASTING_ID) > 0 :
-			this.spellCastingTickCount > 0;
+			this.customSpellCastingTickCount > 0;
+	}
+
+	@Override
+	public IllagerArmPose getArmPose() {
+		if (this.isUsingSpell()) {
+			return AbstractIllager.IllagerArmPose.SPELLCASTING;
+		}
+
+		return super.getArmPose();
 	}
 
 	@Override
@@ -122,9 +132,25 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 	}
 
 	@Override
+	protected void customServerAiStep(ServerLevel level) {
+		super.customServerAiStep(level);
+		
+		if (this.customSpellCastingTickCount > 0) {
+			this.customSpellCastingTickCount--;
+		}
+	}
+
+	@Override
 	protected void registerGoals() {
 		super.registerGoals();
 		this.goalSelector.addGoal(4, new AscendedVexSpawnGoal<>(this));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AgeableMob.class, false));
+		this.goalSelector.addGoal(5, new AttackSpellGoal<>(this));
+		this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.6, 1.0));
+		this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
+		this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
+		this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, Raider.class).setAlertOthers());
+		this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true).setUnseenMemoryTicks(300));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AgeableMob.class, true).setUnseenMemoryTicks(300));
 	}
 }
