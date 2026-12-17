@@ -131,14 +131,19 @@ public class AscendedIllusionerEntity extends Illusioner implements AscendedIlla
 		ItemStack projectile = this.getProjectile(bowItem);
 		AbstractArrow arrow = ProjectileUtil.getMobArrow(this, projectile, power, bowItem);
 		if (bowItem.getItem() instanceof ModBowItem bow) {
-			bow.prepareProjectile(arrow);
+			bow.prepareProjectile(arrow, 1.75);
 		}
+
 		double xd = target.getX() - this.getX();
 		double yd = target.getY(0.3333333333333333) - arrow.getY();
 		double zd = target.getZ() - this.getZ();
 		double distanceToTarget = Math.sqrt(xd * xd + zd * zd);
 		if (this.level() instanceof ServerLevel serverLevel) {
-			Projectile.spawnProjectileUsingShoot(arrow, serverLevel, projectile, xd, yd + distanceToTarget * 0.2F, zd, 1.6F, this.rangedAttackUncertainty(serverLevel));
+			Projectile.spawnProjectileUsingShoot(
+				arrow, serverLevel, projectile, xd,
+				yd + distanceToTarget * 0.2F,
+				zd, 1.6F, this.rangedAttackUncertainty(serverLevel)
+			);
 		}
 
 		this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));

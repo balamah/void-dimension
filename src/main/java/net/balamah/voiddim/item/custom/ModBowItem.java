@@ -16,22 +16,21 @@ public class ModBowItem extends BowItem {
 		this.bowDamage = arrowDamage;
 	}
 
+	public void prepareProjectile(Projectile projectileEntity, double damageMultiplier) {
+		if (projectileEntity instanceof AbstractArrow arrow) {
+			arrow.setBaseDamage(this.bowDamage * damageMultiplier);
+		}
+	}
+
 	@Override
 	protected void shootProjectile(
 		LivingEntity shooter, Projectile projectileEntity, int index, float power,
 		float uncertainty, float angle, @Nullable LivingEntity targetOverrride
 	) {
-		this.prepareProjectile(projectileEntity);
+		this.prepareProjectile(projectileEntity, 1);
 
 		super.shootProjectile(
 			shooter, projectileEntity, index, power, uncertainty, angle, targetOverrride
 		);
 	}
-
-	public void prepareProjectile(Projectile projectileEntity) {
-		if (projectileEntity instanceof AbstractArrow arrow) {
-			arrow.setBaseDamage(this.bowDamage);
-		}
-	}
-	
 }
