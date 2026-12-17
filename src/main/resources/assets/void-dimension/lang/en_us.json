@@ -97,6 +97,8 @@
 	"item.void-dimension.old_corpse_pile": "Old corpse pile",
 	"item.void-dimension.bedrock_bomb": "Bedrock bomb",
 	"item.void-dimension.obsidian_crossbow": "Obsidian crossbow",
+	"item.void-dimension.obsidian_bow": "Obsidian bow",
+	"item.void-dimension.nail": "Nail",
 
 	"item.void-dimension.masha_milk_bucket": "Masha milk bucket",
 	"item.void-dimension.male_goat_milk_bucket": "Male goat milk bucket",
@@ -160,6 +162,10 @@
 	"entity.void-dimension.void_hangman": "Void hangman",
 	"entity.void-dimension.void_twin": "Void twin",
 	"entity.void-dimension.watcher": "Watcher",
+	"entity.void-dimension.ascended_pillager": "Ascended pillager",
+	"entity.void-dimension.ascended_vindicator": "Ascended vindicator",
+	"entity.void-dimension.ascended_evoker": "Ascended evoker",
+	"entity.void-dimension.ascended_illusioner": "Ascended illusioner",
 
 	"upgrade.void-dimension.apply_to": "Netherite Equipment",
 	"upgrade.void-dimension.ingredients": "Void Ingot",
