@@ -44,6 +44,8 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.raid.Raid;
 
 public class AscendedIllusionerEntity extends Illusioner implements AscendedIllagerSpellcaster {
 	protected int customSpellCastingTickCount = 0;
@@ -86,6 +88,18 @@ public class AscendedIllusionerEntity extends Illusioner implements AscendedIlla
 	@Override
 	public float getVoicePitch() {
 		return 1f;
+	}
+
+	@Override
+	protected void populateDefaultEquipmentSlots(
+		final RandomSource random, final DifficultyInstance difficulty
+	) {
+		this.setItemSlot(
+			EquipmentSlot.HEAD,
+			Raid.getOminousBannerInstance(
+				this.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)
+			)
+		);
 	}
 
 	@Override
@@ -157,6 +171,7 @@ public class AscendedIllusionerEntity extends Illusioner implements AscendedIlla
 		groupData = super.finalizeSpawn(level, difficulty, spawnReason, groupData);
 
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.OBSIDIAN_BOW));
+		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
 		
 		return groupData;
 	}

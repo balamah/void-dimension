@@ -1,8 +1,10 @@
 package net.balamah.voiddim.entity.custom;
 
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.illager.Evoker;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
@@ -19,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -27,6 +30,12 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.raid.Raid;
+import org.jspecify.annotations.Nullable;
 
 public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpellcaster {
 	protected int customSpellCastingTickCount = 0;
@@ -69,6 +78,29 @@ public class AscendedEvokerEntity extends Evoker implements AscendedIllagerSpell
 	@Override
 	public float getVoicePitch() {
 		return 1f;
+	}
+
+	@Override
+	protected void populateDefaultEquipmentSlots(
+		final RandomSource random, final DifficultyInstance difficulty
+	) {
+		this.setItemSlot(
+			EquipmentSlot.HEAD,
+			Raid.getOminousBannerInstance(
+				this.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)
+			)
+		);
+	}
+
+	@Override
+	public SpawnGroupData finalizeSpawn(
+		ServerLevelAccessor level, DifficultyInstance difficulty,
+		EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData
+	) {
+		groupData = super.finalizeSpawn(level, difficulty, spawnReason, groupData);
+		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
+
+		return groupData;
 	}
 
 	@Override

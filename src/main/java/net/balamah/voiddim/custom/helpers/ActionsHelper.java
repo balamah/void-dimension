@@ -23,6 +23,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -180,6 +181,14 @@ public class ActionsHelper {
 		LivingEntity corruptedEntity = newEntityType.create(
 			world, null, entityBlockPos, EntitySpawnReason.MOB_SUMMONED, true, false
 		);
+		if (corruptedEntity instanceof Mob mob) {
+			mob.finalizeSpawn(
+				world,
+				world.getCurrentDifficultyAt(entityBlockPos),
+				EntitySpawnReason.MOB_SUMMONED,
+				null
+			);
+		}
 
 		world.addFreshEntity(corruptedEntity);
 	}
