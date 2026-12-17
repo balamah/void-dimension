@@ -36,6 +36,7 @@ import net.balamah.voiddim.block.ModBlocks;
 import net.balamah.voiddim.mixin.ItemPropertiesAccessor;
 import net.balamah.voiddim.sound.ModSounds;
 import net.balamah.voiddim.VoidDimension;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModItems {
 	public static final String MOD_ID = VoidDimension.MOD_ID;
@@ -157,6 +158,16 @@ public class ModItems {
 				.stacksTo(1)
 				.durability(1000)
 				.component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
+				.enchantable(1)
+		);
+	
+	public static final Item OBSIDIAN_BOW = 
+		register(
+			"obsidian_bow",
+			settings -> new ModBowItem(settings, 10),
+			() -> new Item.Properties()
+				.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL)
+				.durability(384)
 				.enchantable(1)
 		);
 
