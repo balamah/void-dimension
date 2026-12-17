@@ -6,11 +6,13 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.illager.Illusioner;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.balamah.voiddim.entity.custom.ai.goal.crutches.MirrorSpellGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.ImprovedRangedBowAttackGoal;
 import net.balamah.voiddim.entity.custom.ai.goal.crutches.BlindnessSpellGoal;
 import net.balamah.voiddim.interfaces.AscendedIllagerSpellcaster;
 import net.balamah.voiddim.sound.ModSounds;
@@ -34,8 +36,9 @@ public class AscendedIllusionerEntity extends Illusioner implements AscendedIlla
 	/*
 	 * My sanity is running low.
 	 * Why does using IllagerSpell results in using SpellcasterIllager.IllagerSpell,
-	 * which is private? I don't understand now, moreover i got
-	 * problems to solve in life
+	 * which is private? I don't understand now, moreover i got problems to solve in life.
+	 *
+	 * UPDATE: The problems i have solved, and but i still don't understand type confusion
 	 */
 	@SuppressWarnings("unused")
 	private net.balamah.voiddim.entity.custom.ai.goal.resources.IllagerSpell currentSpell =
@@ -141,11 +144,14 @@ public class AscendedIllusionerEntity extends Illusioner implements AscendedIlla
 		}
 	}
 
+	// TODO: Change Items.BOW to ModItems.OBSIDIAN_BOW
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(4, new MirrorSpellGoal<>(this));
 		this.goalSelector.addGoal(5, new BlindnessSpellGoal<>(this));
-		this.goalSelector.addGoal(6, new RangedBowAttackGoal<>(this, 0.5, 20, 15.0F));
+		this.goalSelector.addGoal(
+			6, new ImprovedRangedBowAttackGoal<AscendedIllusionerEntity>(this, 0.5, 20, 15.0F, Items.BOW)
+		);
 		this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6));
 		this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
 		this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));

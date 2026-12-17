@@ -54,7 +54,7 @@ public class BlindnessSpellGoal<T extends SpellcasterIllager & AscendedIllagerSp
 
 	@Override
 	protected void performSpellCasting() {
-		this.entity.getTarget().addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 400), this.entity);
+		this.entity.getTarget().addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60), this.entity);
 	}
 
 	@Override
