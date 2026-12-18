@@ -1,14 +1,14 @@
 {
 	"anvil_cost": 5,
 	"description": {
-		"translate": "enchantment.void-dimension.enchantment.wind-defense"
+		"translate": "enchantment.void-dimension.enchantment.wind_defense"
 	},
 	"effects": {
 		"minecraft:post_attack": [
 			{
 				"affected": "victim",
 				"effect": {
-					"type": "void-dimension:wind-defense",
+					"type": "void-dimension:wind_defense",
 					"amount": {
 						"type": "minecraft:linear",
 						"base": 0.4,

@@ -8,7 +8,7 @@ public class WindService {
 	private static Vec3 current_direction;
 	private static float current_speed;
 
-	private static void WindUpdate() {
+	private static void windUpdate() {
 		WindServiceCallback.EVENT.invoker().onWindChange(current_direction, current_speed);
 	};
 
@@ -18,7 +18,7 @@ public class WindService {
 
 	public static void setWindDirection(Vec3 direction) {
 		current_direction = direction;
-		WindUpdate();
+		windUpdate();
 	}
 
 	public static float getWindSpeed() {
@@ -27,6 +27,6 @@ public class WindService {
 
 	public static void setWindSpeed(float speed) {
 		current_speed = speed;
-		WindUpdate();
+		windUpdate();
 	}
 }

@@ -1,14 +1,14 @@
 {
 	"anvil_cost": 5,
 	"description": {
-		"translate": "enchantment.void-dimension.enchantment.lord-of-the-wind"
+		"translate": "enchantment.void-dimension.enchantment.lord_of_the_wind"
 	},
 	"effects": {
 		"minecraft:post_attack": [
 			{
 				"affected": "victim",
 				"effect": {
-					"type": "void-dimension:lord-of-the-wind",
+					"type": "void-dimension:lord_of_the_wind",
 					"amount": {
 						"type": "minecraft:linear",
 						"base": 0.4,

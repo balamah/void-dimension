@@ -21,9 +21,9 @@ public class ModEnchantments {
 	 *   Defense against knockback. Strength depends on the enchantment level
 	 */
 	
-	public static MapCodec<LordOfTheWindEnchantment> LordOfTheWind = register("lord-of-the-wind", LordOfTheWindEnchantment.CODEC);
-	public static MapCodec<WindAttackEnchantment> WindAttack = register("wind-attack", WindAttackEnchantment.CODEC);
-	public static MapCodec<WindDefenseEnchantment> WindDefense = register("wind-defense", WindDefenseEnchantment.CODEC);
+	public static MapCodec<LordOfTheWindEnchantment> LORD_OF_THE_WIND = register("lord_of_the_wind", LordOfTheWindEnchantment.CODEC);
+	public static MapCodec<WindAttackEnchantment> WIND_ATTACK = register("wind_attack", WindAttackEnchantment.CODEC);
+	public static MapCodec<WindDefenseEnchantment> WIND_DEFENSE = register("wind_defense", WindDefenseEnchantment.CODEC);
 
 	public static void registerModEnchantments() {
 		VoidDimension.LOGGER.info("Registering EnchantmentEffects for" + VoidDimension.MOD_ID);
