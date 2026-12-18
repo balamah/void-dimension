@@ -23,12 +23,11 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 
-// TODO: Remove ExampleEnchantment(LevelBasedValue amount) enchantment
-public record ExampleEnchantment(LevelBasedValue amount) implements EnchantmentEntityEffect {
-	public static final MapCodec<ExampleEnchantment> CODEC = RecordCodecBuilder.mapCodec(instance ->
+public record WindDefenseEnchantment(LevelBasedValue amount) implements EnchantmentEntityEffect {
+	public static final MapCodec<WindDefenseEnchantment> CODEC = RecordCodecBuilder.mapCodec(instance ->
 		instance.group(
-				LevelBasedValue.CODEC.fieldOf("amount").forGetter(ExampleEnchantment::amount)
-		).apply(instance, ExampleEnchantment::new)
+				LevelBasedValue.CODEC.fieldOf("amount").forGetter(WindDefenseEnchantment::amount)
+		).apply(instance, WindDefenseEnchantment::new)
 	);
 
 	@Override
@@ -36,15 +35,9 @@ public record ExampleEnchantment(LevelBasedValue amount) implements EnchantmentE
 		ServerLevel serverLevel, int level, EnchantedItemInUse context,
 		Entity target, Vec3 pos
 	) {
-		serverLevel.addFreshEntity(new VoidHarbingerEntity(ModEntities.VOID_HARBINGER, serverLevel));
 		if (target instanceof LivingEntity victim) {
 			if (context.owner() != null && context.owner() instanceof Player) {
-				float numStrikes = this.amount.calculate(level);
 
-				for (float i = 0; i < numStrikes; i++) {
-					BlockPos position = victim.blockPosition();
-					EntityTypes.PIG.spawn(serverLevel, position, EntitySpawnReason.BUCKET);
-				}
 			}
 		}
 	}

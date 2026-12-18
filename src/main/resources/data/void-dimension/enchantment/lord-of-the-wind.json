@@ -1,14 +1,14 @@
 {
 	"anvil_cost": 5,
 	"description": {
-		"translate": "enchantment.void-dimension.enchantment.example"
+		"translate": "enchantment.void-dimension.enchantment.lord-of-the-wind"
 	},
 	"effects": {
 		"minecraft:post_attack": [
 			{
 				"affected": "victim",
 				"effect": {
-					"type": "void-dimension:example",
+					"type": "void-dimension:lord-of-the-wind",
 					"amount": {
 						"type": "minecraft:linear",
 						"base": 0.4,
@@ -31,6 +31,6 @@
 	"slots": [
 		"hand"
 	],
-	"supported_items": "#minecraft:enchantable/weapon",
+	"supported_items": "#minecraft:enchantable/trident",
 	"weight": 10
 }

@@ -2,7 +2,7 @@ package net.balamah.voiddim.event.custom;
 
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
 
 public interface WindServiceCallback {
     Event<WindServiceCallback> EVENT =
@@ -14,5 +14,5 @@ public interface WindServiceCallback {
                 }
             });
 
-    void onWindChange(Direction direction, float speed);
+    void onWindChange(Vec3 direction, float speed);
 }
