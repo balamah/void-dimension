@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import net.balamah.voiddim.VoidDimension;
 import net.balamah.voiddim.custom.WindService;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -18,7 +19,7 @@ import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 
 @Mixin(TridentItem.class)
 public class TridentMixin {
@@ -38,6 +39,17 @@ public class TridentMixin {
         if (checkLevel > 0) {
             WindService.setWindDirection(entity.getLookAngle());
             WindService.setWindSpeed(checkLevel);
+            
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(
+                    ParticleTypes.GUST,
+                    entity.getX(),
+                    entity.getY(),
+                    entity.getZ(),
+                    10,
+                    3.0, 3.0, 3.0,
+                    0.1);
+            }
         }
     }
 }

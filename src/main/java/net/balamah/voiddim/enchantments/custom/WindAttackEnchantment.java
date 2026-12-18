@@ -3,21 +3,12 @@ package net.balamah.voiddim.enchantments.custom;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.balamah.voiddim.entity.ModEntities;
-import net.balamah.voiddim.entity.custom.VoidHarbingerEntity;
-import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
-import net.balamah.voiddim.sound.ModSounds;
-import net.minecraft.core.BlockPos;
+import net.balamah.voiddim.custom.WindService;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -37,7 +28,18 @@ public record WindAttackEnchantment(LevelBasedValue amount) implements Enchantme
 	) {
 		if (target instanceof LivingEntity victim) {
 			if (context.owner() != null && context.owner() instanceof Player) {
+				Vec3 direction = WindService.getWindDirection();
+				float speed = (WindService.getWindSpeed() + level) * 0.5f;
 
+				target.push(direction.scale(speed));
+				serverLevel.sendParticles(
+					ParticleTypes.GUST,
+					target.getX(),
+					target.getY(),
+					target.getZ(),
+					10,
+					1.0, 1.0, 1.0,
+					0.1);
 			}
 		}
 	}
