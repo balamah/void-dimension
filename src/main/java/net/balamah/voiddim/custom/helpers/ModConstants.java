@@ -46,6 +46,13 @@ public class ModConstants {
 		EntityTypes.CREAKING
 	};
 
+	public static final EntityType<?>[] ascendedIllagers = {
+		ModEntities.ASCENDED_VINDICATOR,
+		ModEntities.ASCENDED_PILLAGER,
+		ModEntities.ASCENDED_EVOKER,
+		ModEntities.ASCENDED_ILLUSIONER
+	};
+
 	public static final Item[] littingItems = {
 		Items.FLINT_AND_STEEL, Items.FIRE_CHARGE, ModItems.CORRUPTED_FIRE_CHARGE
 	};
@@ -54,6 +61,9 @@ public class ModConstants {
 		new HashMap<EntityType<?>, EntityType<?>>();
 
 	public static final Map<EntityType<?>, EntityType<?>> entityCorruptionAscensionMap =
+		new HashMap<EntityType<?>, EntityType<?>>();
+
+	public static final Map<EntityType<?>, EntityType<?>> illagerDescensionMap =
 		new HashMap<EntityType<?>, EntityType<?>>();
 
 	public static final List<Holder<MobEffect>> shockWaveEffects = List.of(
@@ -97,5 +107,10 @@ public class ModConstants {
 		entityCorruptionAscensionMap.put(ModEntities.GHOST, ModEntities.VOID_HANGMAN);
 		entityCorruptionAscensionMap.put(ModEntities.VOID_HANGMAN, ModEntities.EYE_BRIGHT);
 		entityCorruptionAscensionMap.put(EntityTypes.CREAKING, ModEntities.UNKNOWN_ONE);
+
+		illagerDescensionMap.put(ModEntities.ASCENDED_EVOKER, EntityTypes.EVOKER);
+		illagerDescensionMap.put(ModEntities.ASCENDED_PILLAGER, EntityTypes.PILLAGER);
+		illagerDescensionMap.put(ModEntities.ASCENDED_VINDICATOR, EntityTypes.VINDICATOR);
+		illagerDescensionMap.put(ModEntities.ASCENDED_ILLUSIONER, EntityTypes.ILLUSIONER);
 	}
 }
