@@ -30,6 +30,17 @@ public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkA
 	}
 
 	@Override
+	public void tick() {
+		super.tick();
+
+		if (this.walkAnimation.isMoving()) {
+			this.walkAnimationState.startIfStopped(this.tickCount);
+		} else {
+			this.walkAnimationState.stop();
+		}
+	}
+
+	@Override
 	public AnimationState getWalkAnimationState() {
 		return this.walkAnimationState;
 	}
@@ -38,6 +49,6 @@ public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkA
 	protected void registerGoals() {
 		super.registerGoals();
 
-		this.goalSelector.addGoal(0, new WalkPauseGoal<>(this, 26, 5));
+		this.goalSelector.addGoal(0, new WalkPauseGoal<>(this, 26, 3));
 	}
 }

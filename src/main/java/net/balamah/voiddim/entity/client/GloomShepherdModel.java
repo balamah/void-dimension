@@ -400,6 +400,6 @@ public class GloomShepherdModel extends EntityModel<GloomShepherdRenderState> {
 
 		this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
 		this.summonAnimation.apply(state.summonAnimationState, state.ageInTicks);
-		this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 1.6f, 2.5f);
+		this.walkAnimation.apply(state.walkAnimationState, state.ageInTicks);
     }
 }
