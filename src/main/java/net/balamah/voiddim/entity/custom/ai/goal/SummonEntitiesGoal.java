@@ -91,39 +91,40 @@ public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Enti
 
 		Map<T, Double> entityArray = new HashMap<T, Double>();
 
-		double x = this.entity.getX();
-		double y = this.entity.getY();
-		double z = this.entity.getZ();
+		int x = (int) this.entity.getX();
+		int y = (int) this.entity.getY();
+		int z = (int) this.entity.getZ();
 
 		double sideCoordinate = this.getSideCoordinate();
-
 		double firstEntityPos = sideCoordinate - 1;
 		double secondEntityPos = sideCoordinate + 1;
 
-		T firstEntity = entityType.create(
-			world, null, new BlockPos((int) x, (int) y, (int) z),
-			EntitySpawnReason.MOB_SUMMONED, true, false
-		);
+		T firstEntity = this.getEntitySummoning(world, x, y, z);
+		T secondEntity = this.getEntitySummoning(world, x, y, z);
 
-		T secondEntity = firstEntity;
+		entityArray.put(firstEntity, firstEntityPos);
+		entityArray.put(secondEntity, secondEntityPos);
 
- 		entityArray.put(firstEntity, firstEntityPos);
- 		entityArray.put(secondEntity, secondEntityPos);
- 
- 		for (Map.Entry<T, Double> entry : entityArray.entrySet()) {
- 			T entityForSpawn = entry.getKey();
- 			Double stalkerPos = entry.getValue();
- 
- 			if (sideCoordinate == x) {
- 				entityForSpawn.setPos(stalkerPos, y, z);
- 			} else if (sideCoordinate == z) {
- 				entityForSpawn.setPos(x, y, stalkerPos);
- 			}
- 
- 			world.addFreshEntity(entityForSpawn);
- 		}
+		for (Map.Entry<T, Double> entry : entityArray.entrySet()) {
+			this.addEntity(entry, sideCoordinate, x, y, z);
+		}
 
 		this.tick = -100;
+	}
+
+	protected void addEntity(
+		Map.Entry<T, Double> entry, double sideCoordinate, int x, int y, int z
+	) {
+		T entity = entry.getKey();
+		Double entityPos = entry.getValue();
+
+		if (sideCoordinate == x) {
+			entity.setPos(entityPos, y, z);
+		} else if (sideCoordinate == z) {
+			entity.setPos(x, y, entityPos);
+		}
+
+		this.world.addFreshEntity(entity);
 	}
 
     protected boolean areMobsSpawned(Level world, Vec3 position, double radius) {
@@ -138,4 +139,10 @@ public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Enti
 
         return !mobs.isEmpty();
     }
+
+	protected T getEntitySummoning(ServerLevel world, int x, int y, int z) {
+		return this.entityType.create(
+			world, null, new BlockPos(x, y, z), EntitySpawnReason.MOB_SUMMONED, true, false
+		);
+	}
 }
