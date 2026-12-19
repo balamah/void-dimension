@@ -1,6 +1,8 @@
 package net.balamah.voiddim.entity.custom;
 
+import net.balamah.voiddim.entity.custom.ai.goal.WalkPauseGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
+import net.balamah.voiddim.interfaces.WalkAnimationUser;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
@@ -9,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 // TODO: Implement entity GloomShepherdEntity
-public class GloomShepherdEntity extends CorruptedHostileEntity {
+public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkAnimationUser {
     public final AnimationState walkAnimationState = new AnimationState();
     public final AnimationState summonAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
@@ -25,5 +27,17 @@ public class GloomShepherdEntity extends CorruptedHostileEntity {
 			.add(Attributes.ATTACK_DAMAGE, 12.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.MAX_HEALTH, 50);
+	}
+
+	@Override
+	public AnimationState getWalkAnimationState() {
+		return this.walkAnimationState;
+	}
+
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+
+		this.goalSelector.addGoal(0, new WalkPauseGoal<>(this, 26, 5));
 	}
 }
