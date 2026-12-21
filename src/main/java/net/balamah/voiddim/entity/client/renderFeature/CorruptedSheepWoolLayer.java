@@ -17,14 +17,16 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.animal.sheep.SheepFurModel;
 
 public class CorruptedSheepWoolLayer extends SheepWoolLayer {
-	protected EntityModel<SheepRenderState> model;
+	protected EntityModel<SheepRenderState> adultModel;
+	protected EntityModel<SheepRenderState> babyModel;
 
 	public CorruptedSheepWoolLayer(
 		RenderLayerParent<SheepRenderState, SheepModel> renderer, EntityModelSet modelSet
 	) {
 		super(renderer, modelSet);
 		
-		this.model = new SheepFurModel(modelSet.bakeLayer(ModelLayers.SHEEP_WOOL));
+		this.adultModel = new SheepFurModel(modelSet.bakeLayer(ModelLayers.SHEEP_WOOL));
+		this.babyModel = new SheepFurModel(modelSet.bakeLayer(ModelLayers.SHEEP_BABY_WOOL));
 	}
 	
 	@Override
@@ -32,11 +34,16 @@ public class CorruptedSheepWoolLayer extends SheepWoolLayer {
 		PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords,
 		SheepRenderState state, float yRot, float xRot
 	) {
-		if (!state.isSheared && state.isInvisible && state.appearsGlowing()) {
-			Identifier location = Identifier.fromNamespaceAndPath(
-				VoidDimension.MOD_ID, "textures/entity/layers/corrupted_sheep_wool.png"
-			);
+		if (state.isSheared) {
+			return;
+		}
 
+		Identifier location = Identifier.fromNamespaceAndPath(
+			VoidDimension.MOD_ID, "textures/entity/layers/corrupted_sheep_wool.png"
+		);
+		EntityModel<SheepRenderState> model = state.isBaby ? babyModel : adultModel;
+
+		if (state.isInvisible && state.appearsGlowing()) {
 			submitNodeCollector.submitModel(
 				model,
 				state,
@@ -44,9 +51,20 @@ public class CorruptedSheepWoolLayer extends SheepWoolLayer {
 				RenderTypes.outline(location),
 				lightCoords,
 				LivingEntityRenderer.getOverlayCoords(state, 0.0F),
-				0,
+				-16777216,
 				null,
 				state.outlineColor
+			);
+		} else if (!state.isInvisible) {
+			coloredCutoutModelCopyLayerRender(
+				model,
+				location,
+				poseStack,
+				submitNodeCollector,
+				lightCoords,
+				state,
+				-1,
+				state.isBaby ? 1 : 0
 			);
 		}
 	}
