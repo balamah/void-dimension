@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -117,6 +116,24 @@ public class GettersHelper {
 		}
 
 		return mutable;
+	}
+
+	public static @Nullable BlockPos.MutableBlockPos getMutableCoordinateUP(
+		Level world, double x, double y, double z
+	) {
+		BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos(x, y - 1, z);
+
+		int maxY = Math.min(world.getMaxY(), mutable.getY() + 30);
+
+		while (mutable.getY() < maxY) {
+			if (world.getBlockState(mutable).is(BlockTags.BLOCKS_MOTION)) {
+				return mutable;
+			}
+
+			mutable.move(Direction.UP);
+		}
+
+		return null;
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })
