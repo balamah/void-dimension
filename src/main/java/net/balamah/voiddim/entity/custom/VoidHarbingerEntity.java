@@ -205,7 +205,7 @@ public class VoidHarbingerEntity extends BossEntity implements TeleportUser {
 		this.goalSelector.addGoal(
 			2,
 			new SummonEntitiesGoal<VoidHarbingerEntity, CorruptedStalkerEntity>(
-				this, CorruptedStalkerEntity.class, ModEntities.CORRUPTED_STALKER, 10
+				this, CorruptedStalkerEntity.class, ModEntities.CORRUPTED_STALKER, 10, 15, 20
 			)
 		);
 	}

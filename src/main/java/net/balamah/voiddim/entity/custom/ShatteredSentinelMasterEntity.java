@@ -194,7 +194,7 @@ public class ShatteredSentinelMasterEntity extends BossEntity
 		this.goalSelector.addGoal(
 			7,
 			new SummonEntitiesGoal<ShatteredSentinelMasterEntity, ShatteredSentinelEntity>(
-				this, ShatteredSentinelEntity.class, ModEntities.SHATTERED_SENTINEL, 11
+				this, ShatteredSentinelEntity.class, ModEntities.SHATTERED_SENTINEL, 11, 15, 20
 			)
 		);
 	}

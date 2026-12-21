@@ -25,21 +25,27 @@ public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Enti
 	protected final EntityType<T> entityType;
 	protected final int minTargetDistance;
 
+	protected final int summonPreparationTick;
+	protected final int summonTick;
+
 	public SummonEntitiesGoal(
-		E entity, Class<T> entityClass, EntityType<T> entityType, int minTargetDistance
+		E entity, Class<T> entityClass, EntityType<T> entityType, int minTargetDistance,
+		int summonPreparationTick, int summonTick
 	) {
 		super(entity);
 
 		this.entityClass = entityClass;
 		this.entityType = entityType;
 		this.minTargetDistance = minTargetDistance;
+		this.summonPreparationTick = summonPreparationTick;
+		this.summonTick = summonTick;
 	}
 
 	@Override
 	public boolean canUse() {
 		LivingEntity target = this.entity.getTarget();
 
-		Vec3 position = new Vec3(this.entity.getX(), this.entity.getY(), this.entity.getZ());;
+		Vec3 position = new Vec3(this.entity.getX(), this.entity.getY(), this.entity.getZ());
 
 		return target != null &&
 			   target.distanceTo(this.entity) > this.minTargetDistance &&
@@ -55,11 +61,11 @@ public class SummonEntitiesGoal<E extends CorruptedHostileEntity, T extends Enti
 	public void tick() {
 		super.tick();
 
-		if (this.tick == 15) {
+		if (this.tick == this.summonPreparationTick) {
 			this.sendEntityStatus(ModEntityStatuses.SUMMON_ENTITIES_START);
 		}
 
-		if (this.tick == 20) {
+		if (this.tick == this.summonTick) {
 			this.spawnEntities(this.world);
 		}
 	}

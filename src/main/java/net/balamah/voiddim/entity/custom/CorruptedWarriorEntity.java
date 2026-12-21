@@ -249,7 +249,7 @@ public class CorruptedWarriorEntity extends BossEntity
 
 		Goal summonEntitiesGoal =
 			new SummonEntitiesGoal<CorruptedWarriorEntity, VoidBoundServantEntity>(
-				this, VoidBoundServantEntity.class, ModEntities.VOID_BOUND_SERVANT, 4
+				this, VoidBoundServantEntity.class, ModEntities.VOID_BOUND_SERVANT, 4, 15, 20
 			);
 
 		Goal shootingGoal =

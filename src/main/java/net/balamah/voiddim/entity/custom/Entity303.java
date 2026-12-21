@@ -182,7 +182,7 @@ public class Entity303 extends BossEntity
 		this.goalSelector.addGoal(
 			2,
 			new SummonEntitiesGoal<Entity303, AggressiveNullEntity>(
-				this, AggressiveNullEntity.class, ModEntities.AGGRESSIVE_NULL, 5
+				this, AggressiveNullEntity.class, ModEntities.AGGRESSIVE_NULL, 5, 15, 20
 			)
 		);
 	}
