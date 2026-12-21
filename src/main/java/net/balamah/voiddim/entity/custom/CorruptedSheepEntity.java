@@ -32,7 +32,7 @@ public class CorruptedSheepEntity extends CorruptedHostileEntity {
 		super.registerGoals();
 
 		this.goalSelector.addGoal(
-			1, new FollowEntityGoal(this, GloomShepherdEntity.class, 1.1, 2f, 16)
+			3, new FollowEntityGoal(this, GloomShepherdEntity.class, 1, 4f, 16)
 		);
 	}
 

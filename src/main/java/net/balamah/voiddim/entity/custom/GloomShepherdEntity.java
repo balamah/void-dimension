@@ -27,7 +27,7 @@ public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkA
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 			.add(Attributes.FOLLOW_RANGE, 32)
-			.add(Attributes.MOVEMENT_SPEED, 0.2F)
+			.add(Attributes.MOVEMENT_SPEED, 0.4F)
 			.add(Attributes.ATTACK_DAMAGE, 12.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.MAX_HEALTH, 50);
@@ -58,8 +58,8 @@ public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkA
 		 * - Replace corrupted spider to corrupted sheep
 		 * - Change sound SoundEvents.AMETHYST_BLOCK_CHIME
 		 */
-		Goal spawnEntitiesGoal = new SummonGroupEntitiesGoal<GloomShepherdEntity, CorruptedSpiderEntity>(
-			this, CorruptedSpiderEntity.class, ModEntities.CORRUPTED_SPIDER,
+		Goal spawnEntitiesGoal = new SummonGroupEntitiesGoal<GloomShepherdEntity, CorruptedSheepEntity>(
+			this, CorruptedSheepEntity.class, ModEntities.CORRUPTED_SHEEP,
 			1, 2, 19, 5, SoundEvents.AMETHYST_BLOCK_CHIME
 		);
 

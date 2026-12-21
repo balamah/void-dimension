@@ -37,13 +37,13 @@ public class FollowEntityGoal extends Goal {
             this.radius
         );
 
-        return this.isTargetValid();
+        return this.isTargetValid() && this.entity.distanceTo(this.target) > this.stopDistance;
     }
 
     @Override
     public boolean canContinueToUse() {
-        return this.isTargetValid() && 
-			this.entity.distanceToSqr(this.target) > this.stopDistance * this.stopDistance;
+        return this.isTargetValid() &&
+            this.entity.distanceToSqr(this.target) > this.stopDistance * this.stopDistance;
     }
 
     protected boolean isTargetValid() {
@@ -54,8 +54,11 @@ public class FollowEntityGoal extends Goal {
 
     @Override
     public void tick() {
-        if (this.target != null) {
+        if (this.isTargetValid() &&
+            this.entity.distanceToSqr(this.target) > this.stopDistance * this.stopDistance) {
             this.entity.getNavigation().moveTo(this.target, this.speed);
+        } else {
+            this.entity.getNavigation().stop();
         }
     }
 
