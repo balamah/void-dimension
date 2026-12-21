@@ -75,13 +75,9 @@ public class GloomShepherdEntity extends CorruptedHostileEntity implements WalkA
 	protected void registerGoals() {
 		super.registerGoals();
 
-		/*
-		 * TODO: Change goal init
-		 * - Change sound SoundEvents.AMETHYST_BLOCK_CHIME
-		 */
 		Goal spawnEntitiesGoal = new SummonGroupEntitiesGoal<GloomShepherdEntity, CorruptedSheepEntity>(
 			this, CorruptedSheepEntity.class, ModEntities.CORRUPTED_SHEEP,
-			1, 2, 19, 5, ModSounds.GHOST_ATTACKED
+			1, 2, 19, 4, ModSounds.GHOST_ATTACKED, true
 		);
 
 		this.goalSelector.addGoal(0, new WalkPauseGoal<>(this, 26, 3));

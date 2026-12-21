@@ -3,10 +3,15 @@ package net.balamah.voiddim.entity.custom.ai.goal;
 import net.balamah.voiddim.custom.helpers.GettersHelper;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 
 public class SummonGroupEntitiesGoal<E extends CorruptedHostileEntity, T extends Entity>
@@ -14,11 +19,24 @@ public class SummonGroupEntitiesGoal<E extends CorruptedHostileEntity, T extends
 {
 	protected final int entitiesCount;
 	protected final SoundEvent summonSound;
+	protected final boolean shouldStop;
 
+	protected final Identifier attributeId = Identifier.withDefaultNamespace("speed");
+	protected final AttributeModifier attributeModifier =
+		new AttributeModifier(
+			this.attributeId, -2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+		);
+
+	protected final AttributeInstance entityAttributeInstance;
+
+	/*
+	 * Yes, the goal initialization is very verbose.
+	 * But it is necessary to be modular and very changable
+	 */
 	public SummonGroupEntitiesGoal(
 		E entity, Class<T> entityClass, EntityType<T> entityType,
 		int minTargetDistance, int summonPreparationTick, int summonTick,
-		int entitiesCount, SoundEvent summonSound
+		int entitiesCount, SoundEvent summonSound, boolean shouldStop
 	) {
 		super(
 			entity, entityClass, entityType, minTargetDistance, summonPreparationTick, summonTick
@@ -26,6 +44,9 @@ public class SummonGroupEntitiesGoal<E extends CorruptedHostileEntity, T extends
 
 		this.entitiesCount = entitiesCount;
 		this.summonSound = summonSound;
+		this.shouldStop = shouldStop;
+
+		this.entityAttributeInstance = entity.getAttribute(Attributes.MOVEMENT_SPEED);
 	}
 
 	@Override
@@ -33,6 +54,27 @@ public class SummonGroupEntitiesGoal<E extends CorruptedHostileEntity, T extends
 		super.start();
 
 		this.entity.playSound(this.summonSound);
+
+		if (!entityAttributeInstance.hasModifier(attributeId) && this.shouldStop) {
+			entityAttributeInstance.addTransientModifier(this.attributeModifier);
+		}
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+
+		LivingEntity target = this.entity.getTarget();
+		if (target != null) {
+			this.entity.lookAt(target, 30f, 30f);
+		}
+	}
+
+	@Override
+	public void stop() {
+		super.stop();
+
+		this.entityAttributeInstance.removeModifiers();
 	}
 
 	@Override
