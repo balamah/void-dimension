@@ -23,7 +23,7 @@ public class CorruptedSheepEntity extends CorruptedHostileEntity {
 			.add(Attributes.MAX_HEALTH, 30)
 			.add(Attributes.FOLLOW_RANGE, 15)
 			.add(Attributes.MOVEMENT_SPEED, 0.3F)
-			.add(Attributes.ATTACK_DAMAGE, 15.0F)
+			.add(Attributes.ATTACK_DAMAGE, 9.6F)
 			.add(Attributes.STEP_HEIGHT, 1.0);
 	}
 
@@ -32,7 +32,7 @@ public class CorruptedSheepEntity extends CorruptedHostileEntity {
 		super.registerGoals();
 
 		this.goalSelector.addGoal(
-			1, new FollowEntityGoal(this, GloomShepherdEntity.class, 0.5, 2f, 16)
+			1, new FollowEntityGoal(this, GloomShepherdEntity.class, 1.1, 2f, 16)
 		);
 	}
 
