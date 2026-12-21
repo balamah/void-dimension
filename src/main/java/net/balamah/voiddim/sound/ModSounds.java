@@ -189,6 +189,8 @@ public class ModSounds {
 	public static final SoundEvent ASCENDED_ILLAGER_DAMAGE = register("ascended_illager.damage");
 	public static final SoundEvent ASCENDED_ILLAGER_DEATH = register("ascended_illager.death");
 
+	public static final SoundEvent CORRUPTED_SHEEP_AMBIENT = register("corrupted_sheep.ambient");
+
 	public static void registerModSounds() {
 		VoidDimension.LOGGER.info("Registering mod sounds for " + VoidDimension.MOD_ID);
 	}

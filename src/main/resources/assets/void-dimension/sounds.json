@@ -595,5 +595,13 @@
 			"void-dimension:ascended_illager/death_1",
 			"void-dimension:ascended_illager/death_2"
 		]
+	},
+	"corrupted_sheep.ambient": {
+		"subtitle": "sound.void-dimension.corrupted_sheep.ambient",
+		"sounds": [
+			"void-dimension:corrupted_sheep/say1",
+			"void-dimension:corrupted_sheep/say2",
+			"void-dimension:corrupted_sheep/say3"
+		]
 	}
 }

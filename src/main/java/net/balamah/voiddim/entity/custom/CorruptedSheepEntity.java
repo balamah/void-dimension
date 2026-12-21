@@ -1,7 +1,12 @@
 package net.balamah.voiddim.entity.custom;
 
+import org.jspecify.annotations.Nullable;
+
 import net.balamah.voiddim.entity.custom.ai.goal.FollowEntityGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
+import net.balamah.voiddim.sound.ModSounds;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,5 +34,20 @@ public class CorruptedSheepEntity extends CorruptedHostileEntity {
 		this.goalSelector.addGoal(
 			1, new FollowEntityGoal(this, GloomShepherdEntity.class, 0.5, 2f, 16)
 		);
+	}
+
+	@Override
+	protected @Nullable SoundEvent getAmbientSound() {
+		return ModSounds.CORRUPTED_SHEEP_AMBIENT;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return ModSounds.CORRUPTED_SHEEP_AMBIENT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.CORRUPTED_SHEEP_AMBIENT;
 	}
 }
