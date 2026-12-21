@@ -1,6 +1,7 @@
 package net.balamah.voiddim;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.model.animal.sheep.SheepModel;
 import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.model.monster.vex.VexModel;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -182,7 +183,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<AscendedVexEntity>(ModEntities.ASCENDED_VEX,
 								  GettersHelper.getModelLayerLocation("ascended_vex"),
 								  VexModel.createBodyLayer(),
-								  AscendedVexRenderer::new)
+								  AscendedVexRenderer::new),
+				new EntitySpecs<CorruptedSheepEntity>(ModEntities.CORRUPTED_SHEEP,
+								  GettersHelper.getModelLayerLocation("corrupted_sheep"),
+								  SheepModel.createBodyLayer(),
+								  CorruptedSheepRenderer::new)
 				);
 
 

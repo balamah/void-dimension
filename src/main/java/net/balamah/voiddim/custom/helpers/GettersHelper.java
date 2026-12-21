@@ -1,5 +1,6 @@
 package net.balamah.voiddim.custom.helpers;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -172,5 +173,22 @@ public class GettersHelper {
 		return new ModelLayerLocation(
 			Identifier.fromNamespaceAndPath(VoidDimension.MOD_ID, name), "main"
 		);
+	}
+	
+	public static <T extends Entity> T getEntityToFollow(
+		Level world,
+		Entity entity,
+		Class<T> targetClass,
+		double radius
+	) {
+		List<T> entities = world.getEntitiesOfClass(
+			targetClass,
+			entity.getBoundingBox().inflate(radius),
+			target -> target != entity && target.isAlive()
+		);
+
+		return entities.stream()
+			.min(Comparator.comparingDouble(entity::distanceToSqr))
+			.orElse(null);
 	}
 }

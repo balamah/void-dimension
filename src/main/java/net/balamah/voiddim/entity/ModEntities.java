@@ -462,6 +462,16 @@ public class ModEntities {
 			.clientTrackingRange(8)
 	);
 
+	public static final EntityType<CorruptedSheepEntity> CORRUPTED_SHEEP = register(
+		"corrupted_sheep",
+		CorruptedSheepEntity.class,
+		EntityType.Builder.of(CorruptedSheepEntity::new, MobCategory.MONSTER)
+			.sized(0.9F, 1.3F)
+			.eyeHeight(1.235F)
+			.passengerAttachments(1.2375F)
+			.clientTrackingRange(10)
+	);
+
 	/*
 	 * Looks bad, but it should be this way.
 	 * Otherwise entities will not spawn on servers
@@ -511,6 +521,7 @@ public class ModEntities {
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_EVOKER, AscendedEvokerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_ILLUSIONER, AscendedIllusionerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VEX, AscendedVexEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.CORRUPTED_SHEEP, CorruptedSheepEntity.createAttributes());
 	}
 
 	@SuppressWarnings("unchecked")
