@@ -1,9 +1,12 @@
 package net.balamah.voiddim.custom.helpers;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
@@ -95,5 +98,4 @@ public class ConditionsHelper {
 
 		return true;
 	}
-
 }
