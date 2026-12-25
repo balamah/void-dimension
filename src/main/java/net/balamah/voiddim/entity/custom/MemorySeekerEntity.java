@@ -62,24 +62,27 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 		return this.tradingPlayer;
 	}
 
-	// TODO: Implement offers
 	@Override
 	public MerchantOffers getOffers() {
 		if (this.tradingPlayer == null) {
 			return this.createOffers();
 		}
-		return this.playerOffers.computeIfAbsent(this.tradingPlayer.getUUID(), uuid -> this.createOffers());
+
+		return this.playerOffers.computeIfAbsent(
+			this.tradingPlayer.getUUID(), uuid -> this.createOffers()
+		);
 	}
 
-	private MerchantOffers createOffers() {
+	// TODO: Implement offers
+	protected MerchantOffers createOffers() {
 		MerchantOffers offers = new MerchantOffers();
 		offers.add(new MerchantOffer(
 				new ItemCost(ModItems.VOID_SHARD, 4),
 				Optional.empty(),
 				new ItemStack(ModItems.VOID_INGOT),
+				0,
 				15,
 				12,
-				15,
 				0.05F
 			));
 		return offers;
@@ -133,9 +136,18 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 
 	@Override
 	public boolean stillValid(Player player) {
-		return this.isAlive()
-			&& this.tradingPlayer == player
-			&& player.distanceToSqr(this) <= 64.0;
+		return this.isAlive() && 
+			this.tradingPlayer == player && 
+			player.distanceToSqr(this) <= 8.0;
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+
+		if (this.getTradingPlayer() != null) {
+			this.getNavigation().stop();
+		}
 	}
 
 	@Override
