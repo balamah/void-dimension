@@ -242,5 +242,9 @@
 	"advancement.void-dimension.where_are_four_kings.title": "Where are four kings?",
 	"advancement.void-dimension.where_are_four_kings.description": "Go to abyss",
 	"advancement.void-dimension.insanity.title": "Insane intentions",
-	"advancement.void-dimension.insanity.description": "Upgrade netherite hoe to void tier"
+	"advancement.void-dimension.insanity.description": "Upgrade netherite hoe to void tier",
+
+	"enchantment.void-dimension.enchantment.lord_of_the_wind": "Lord of the wind",
+	"enchantment.void-dimension.enchantment.wind_attack": "Wind attack",
+	"enchantment.void-dimension.enchantment.wind_defense": "Wind defense"
 }

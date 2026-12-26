@@ -1,5 +1,6 @@
 package net.balamah.voiddim.item;
 
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -9,6 +10,7 @@ import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.SpawnEggItem;
@@ -28,11 +30,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.balamah.voiddim.item.custom.*;
 import net.balamah.voiddim.material.armor.VoidArmorMaterial;
 import net.balamah.voiddim.material.ModMaterials;
 import net.balamah.voiddim.entity.ModEntities;
 import net.balamah.voiddim.block.ModBlocks;
+import net.balamah.voiddim.enchantments.ModEnchantments;
 import net.balamah.voiddim.mixin.ItemPropertiesAccessor;
 import net.balamah.voiddim.sound.ModSounds;
 import net.balamah.voiddim.VoidDimension;

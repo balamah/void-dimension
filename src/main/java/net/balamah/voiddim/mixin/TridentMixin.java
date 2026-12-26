@@ -31,7 +31,7 @@ public class TridentMixin {
         final int remainingTime,
         CallbackInfoReturnable<InteractionResult> cir
     ) {
-        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(VoidDimension.MOD_ID, "lord-of-the-wind"));
+        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(VoidDimension.MOD_ID, "lord_of_the_wind"));
         Holder<Enchantment> holder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
 
         int checkLevel = EnchantmentHelper.getEnchantmentLevel(holder, entity);
