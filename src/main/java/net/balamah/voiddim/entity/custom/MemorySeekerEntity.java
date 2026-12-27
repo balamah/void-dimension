@@ -4,10 +4,12 @@ import org.jspecify.annotations.Nullable;
 
 import net.balamah.voiddim.custom.trading.BookItemCost;
 import net.balamah.voiddim.custom.trading.BookMerchantOffer;
+import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.base.CorruptedNeuteralEntity;
 import net.balamah.voiddim.item.ModBooks;
 import net.balamah.voiddim.item.ModItems;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -23,24 +25,41 @@ import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityEvent.Value;
 
 import java.util.Optional;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.Map;
 
-// TODO: Implement entity MemorySeekerEntity
 public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merchant {
     public final AnimationState walkAnimationState = new AnimationState();
     public final AnimationState attack1AnimationState = new AnimationState();
     public final AnimationState attack2AnimationState = new AnimationState();
 
+	public final AnimationState[] attackAnimationStates = {
+		attack1AnimationState, attack2AnimationState,
+	};
+
 	protected @Nullable Player tradingPlayer;
 	protected final Map<UUID, MerchantOffers> playerOffers = new HashMap<>();
 	protected int villagerXp;
+
+	protected Identifier ATTACKING_SPEED_MODIFIER_ID =
+		Identifier.withDefaultNamespace("attacking");
+
+	protected AttributeModifier ATTACKING_SPEED_BOOST =
+		new AttributeModifier(
+			ATTACKING_SPEED_MODIFIER_ID, 0.10F, AttributeModifier.Operation.ADD_VALUE
+		);
+
+	protected AttributeInstance entityAttributeInstance =
+		this.getAttribute(Attributes.MOVEMENT_SPEED);
 
 	public MemorySeekerEntity(EntityType<? extends Monster> entityType, Level world) {
 		super(entityType, world);
@@ -50,9 +69,9 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 		return Monster.createMonsterAttributes()
 			.add(Attributes.FOLLOW_RANGE, 32)
 			.add(Attributes.MOVEMENT_SPEED, 0.2F)
-			.add(Attributes.ATTACK_DAMAGE, 1.0F)
+			.add(Attributes.ATTACK_DAMAGE, 15.0F)
 			.add(Attributes.STEP_HEIGHT, 1.0)
-			.add(Attributes.MAX_HEALTH, 5);
+			.add(Attributes.MAX_HEALTH, 55);
 	}
 
 	@Override
@@ -143,7 +162,7 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 	public boolean stillValid(Player player) {
 		return this.isAlive() && 
 			this.tradingPlayer == player && 
-			player.distanceToSqr(this) <= 8.0;
+			player.distanceToSqr(this) <= 12.0;
 	}
 
 	@Override
@@ -152,6 +171,28 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 
 		if (this.getTradingPlayer() != null) {
 			this.getNavigation().stop();
+		}
+
+		if (!this.level().isClientSide()) {
+			if (this.getTarget() == null) {
+				this.entityAttributeInstance.removeModifier(ATTACKING_SPEED_MODIFIER_ID);
+			} else if (!this.entityAttributeInstance.hasModifier(ATTACKING_SPEED_MODIFIER_ID)) {
+				this.entityAttributeInstance.addTransientModifier(ATTACKING_SPEED_BOOST);
+			}
+		}
+	}
+
+	@Override
+	public void handleEntityEvent(@Value byte id) {
+		switch (id) {
+			case ModEntityStatuses.ATTACK:
+				this.playRandomAnimation(this.attackAnimationStates);
+				break;
+			case ModEntityStatuses.STOP_ATTACK:
+				this.stopAnimations(this.attackAnimationStates);
+				break;
+			default: super.handleEntityEvent(id);
+				break;
 		}
 	}
 
