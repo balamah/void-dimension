@@ -41,8 +41,14 @@ public record BookItemCost(Holder<Item> item, int count, DataComponentExactPredi
 	);
 	public static final StreamCodec<RegistryFriendlyByteBuf, Optional<BookItemCost>> OPTIONAL_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs::optional);
 
+	@SuppressWarnings("deprecation")
 	public BookItemCost(final ItemStack item) {
-		this(item.getItem(), 1);
+		this(
+			item.getItem().builtInRegistryHolder(),
+			item.getCount(),
+			DataComponentExactPredicate.EMPTY,
+			item.copy()
+		);
 	}
 
 	@SuppressWarnings("deprecation")
@@ -50,20 +56,30 @@ public record BookItemCost(Holder<Item> item, int count, DataComponentExactPredi
 		this(item.asItem().builtInRegistryHolder(), count, DataComponentExactPredicate.EMPTY);
 	}
 
-	public BookItemCost(final Holder<Item> item, final int count, final DataComponentExactPredicate components) {
+	public BookItemCost(
+		final Holder<Item> item, final int count, final DataComponentExactPredicate components
+	) {
 		this(item, count, components, createStack(item, count, components));
 	}
 
-	public BookItemCost withComponents(final UnaryOperator<DataComponentExactPredicate.Builder> components) {
-		return new BookItemCost(this.item, this.count, components.apply(DataComponentExactPredicate.builder()).build());
+	public BookItemCost withComponents(
+		final UnaryOperator<DataComponentExactPredicate.Builder> components
+	) {
+		return new BookItemCost(
+			this.item,
+			this.count,
+			components.apply(DataComponentExactPredicate.builder()).build()
+		);
 	}
 
-	private static ItemStack createStack(final Holder<Item> item, final int count, final DataComponentExactPredicate components) {
+	private static ItemStack createStack(
+		final Holder<Item> item, final int count, final DataComponentExactPredicate components
+	) {
 		return new ItemStack(item, count, components.asPatch());
 	}
 
 	public boolean test(final ItemStack itemStack) {
-		ItemStack expectedItemStack = new ItemStack(this.item);
+		ItemStack expectedItemStack = this.itemStack;
 		if (!(itemStack.is(Items.WRITTEN_BOOK) || expectedItemStack.is(Items.WRITTEN_BOOK))) {
 			VoidDimension.LOGGER.error("itemStack and this.item have to be book items!");
 
