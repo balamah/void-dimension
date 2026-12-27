@@ -33,4 +33,6 @@ public class ModEntityStatuses {
 	public static final byte SUICIDE            				= 103;
 	public static final byte ROAR                				= 104;
 	public static final byte ROAR_STOP           				= 105;
+	public static final byte ASSEMBLE            				= 106;
+	public static final byte DISASSEMBLE         				= 107;
 }
