@@ -2,7 +2,10 @@ package net.balamah.voiddim.entity.custom;
 
 import org.jspecify.annotations.Nullable;
 
+import net.balamah.voiddim.custom.trading.BookItemCost;
+import net.balamah.voiddim.custom.trading.BookMerchantOffer;
 import net.balamah.voiddim.entity.custom.base.CorruptedNeuteralEntity;
+import net.balamah.voiddim.item.ModBooks;
 import net.balamah.voiddim.item.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -76,15 +79,17 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 	// TODO: Implement offers
 	protected MerchantOffers createOffers() {
 		MerchantOffers offers = new MerchantOffers();
-		offers.add(new MerchantOffer(
-				new ItemCost(ModItems.VOID_SHARD, 4),
+		offers.add(
+			new BookMerchantOffer(
+				new BookItemCost(ModBooks.TEST_DIARY),
 				Optional.empty(),
 				new ItemStack(ModItems.VOID_INGOT),
 				0,
 				15,
 				12,
 				0.05F
-			));
+			)
+		);
 		return offers;
 	}
 

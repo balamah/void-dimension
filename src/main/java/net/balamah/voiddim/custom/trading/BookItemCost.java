@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.function.UnaryOperator;
 
 import net.balamah.voiddim.VoidDimension;
-import net.balamah.voiddim.custom.helpers.ConditionsHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponents;
@@ -42,8 +41,8 @@ public record BookItemCost(Holder<Item> item, int count, DataComponentExactPredi
 	);
 	public static final StreamCodec<RegistryFriendlyByteBuf, Optional<BookItemCost>> OPTIONAL_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs::optional);
 
-	public BookItemCost(final ItemLike item) {
-		this(item, 1);
+	public BookItemCost(final ItemStack item) {
+		this(item.getItem(), 1);
 	}
 
 	@SuppressWarnings("deprecation")

@@ -21,6 +21,8 @@
    ensure compatibility with the target version.
 6. AI must not remove existing functionality or make unrelated changes.
 7. AI must follow the project's existing coding conventions and architecture.
+8. When code is changed, AI must run `./gradlew build` to check if the
+   code works.
 
 <a id="information"></a>
 
