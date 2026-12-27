@@ -46,7 +46,9 @@ public record BookItemCost(Holder<Item> item, int count, DataComponentExactPredi
 		this(
 			item.getItem().builtInRegistryHolder(),
 			item.getCount(),
-			DataComponentExactPredicate.EMPTY,
+			DataComponentExactPredicate.someOf(
+				item.getComponents(), DataComponents.WRITTEN_BOOK_CONTENT
+			),
 			item.copy()
 		);
 	}
