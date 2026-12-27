@@ -16,7 +16,7 @@ public class FractureEntity extends CorruptedHostileEntity {
 	
 	public static AttributeSupplier.Builder createAttributes() {
 		return PathfinderMob.createMobAttributes()
-			.add(Attributes.MAX_HEALTH, 25)
+			.add(Attributes.MAX_HEALTH, 35)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.JUMP_STRENGTH, 0.4f)
 			.add(Attributes.ATTACK_DAMAGE, 7.6f)

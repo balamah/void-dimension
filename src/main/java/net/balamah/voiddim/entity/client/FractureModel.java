@@ -1,5 +1,8 @@
 package net.balamah.voiddim.entity.client;
 
+import java.time.LocalDate;
+import java.time.Month;
+
 import net.balamah.voiddim.VoidDimension;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
@@ -254,7 +257,20 @@ public class FractureModel extends EntityModel<FractureRenderState> {
 		this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
 		this.disassembleAnimation.apply(state.disassembleAnimationState, state.ageInTicks);
 		this.assembleAnimation.apply(state.assembleAnimationState, state.ageInTicks);
-		this.walkAnimation.apply(state.walkAnimationState, state.ageInTicks);
-		this.walkApril1stAnimation.apply(state.walkApril1stAnimationState, state.ageInTicks);
+		this.applyWalkingAnimation(state);
+	}
+
+	protected void applyWalkingAnimation(FractureRenderState state) {
+		LocalDate date = state.currentDate;
+
+		if (date.getMonth() == Month.APRIL && date.getDayOfMonth() == 1) {
+			this.walkApril1stAnimation.applyWalk(
+				state.walkAnimationPos, state.walkAnimationSpeed, 2f, 2.5f
+			);
+		} else {
+			this.walkAnimation.applyWalk(
+				state.walkAnimationPos, state.walkAnimationSpeed, 2f, 2.5f
+			);
+		}
 	}
 }
