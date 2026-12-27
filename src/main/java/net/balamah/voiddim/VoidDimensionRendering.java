@@ -187,7 +187,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<CorruptedSheepEntity>(ModEntities.CORRUPTED_SHEEP,
 								  GettersHelper.getModelLayerLocation("corrupted_sheep"),
 								  SheepModel.createBodyLayer(),
-								  CorruptedSheepRenderer::new)
+								  CorruptedSheepRenderer::new),
+				new EntitySpecs<FractureEntity>(ModEntities.FRACTURE,
+								  FractureModel.FRACTURE,
+								  FractureModel.getTexturedModelData(),
+								  FractureRenderer::new)
 				);
 
 

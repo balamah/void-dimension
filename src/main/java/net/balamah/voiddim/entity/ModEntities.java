@@ -472,6 +472,16 @@ public class ModEntities {
 			.clientTrackingRange(10)
 	);
 
+	public static final EntityType<FractureEntity> FRACTURE = register(
+		"fracture",
+		FractureEntity.class,
+		EntityType.Builder.of(FractureEntity::new, MobCategory.MONSTER)
+			.sized(0.9F, 1.5F)
+			.eyeHeight(1.235F)
+			.passengerAttachments(1.2375F)
+			.clientTrackingRange(10)
+	);
+
 	/*
 	 * Looks bad, but it should be this way.
 	 * Otherwise entities will not spawn on servers
@@ -522,6 +532,7 @@ public class ModEntities {
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_ILLUSIONER, AscendedIllusionerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.ASCENDED_VEX, AscendedVexEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.CORRUPTED_SHEEP, CorruptedSheepEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.FRACTURE, FractureEntity.createAttributes());
 	}
 
 	@SuppressWarnings("unchecked")
