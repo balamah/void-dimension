@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
 
+// TODO: Add books from the structures
 public class ModBooks {
 	public static final WrittenBookContent TEST_DIARY_CONTENT =
 		new WrittenBookContent(

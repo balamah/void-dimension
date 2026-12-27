@@ -95,7 +95,12 @@ public class MemorySeekerEntity extends CorruptedNeuteralEntity implements Merch
 		);
 	}
 
-	// TODO: Implement offers
+	/*
+	 * TODO: Implement offers.
+	 * But first, you need to export texts, authors, titles of the lore books.
+	 * Then add register them in the ModBooks.
+	 * And then create offers
+	 */
 	protected MerchantOffers createOffers() {
 		MerchantOffers offers = new MerchantOffers();
 		offers.add(
