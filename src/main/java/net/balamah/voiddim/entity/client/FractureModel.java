@@ -262,15 +262,16 @@ public class FractureModel extends EntityModel<FractureRenderState> {
 
 	protected void applyWalkingAnimation(FractureRenderState state) {
 		LocalDate date = state.currentDate;
+		KeyframeAnimation chosenAnimation;
 
 		if (date.getMonth() == Month.APRIL && date.getDayOfMonth() == 1) {
-			this.walkApril1stAnimation.applyWalk(
-				state.walkAnimationPos, state.walkAnimationSpeed, 2f, 2.5f
-			);
+			chosenAnimation = this.walkApril1stAnimation;
 		} else {
-			this.walkAnimation.applyWalk(
-				state.walkAnimationPos, state.walkAnimationSpeed, 2f, 2.5f
-			);
+			chosenAnimation = this.walkAnimation;
 		}
+
+		chosenAnimation.applyWalk(
+			state.walkAnimationPos, state.walkAnimationSpeed, 2f, 2.5f
+		);
 	}
 }
