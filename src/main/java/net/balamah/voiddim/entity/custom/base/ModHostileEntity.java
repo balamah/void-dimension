@@ -62,6 +62,10 @@ public abstract class ModHostileEntity extends Monster {
 		return this.stopAttacks;
 	}
 
+	public boolean hasTarget() {
+		return this.getTarget() != null;
+	}
+
 	@Override
 	public boolean doHurtTarget(ServerLevel world, Entity target) {
 		boolean hit = super.doHurtTarget(world, target);

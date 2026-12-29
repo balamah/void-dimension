@@ -33,5 +33,7 @@ public class FractureRenderer
 
 		state.currentDate = LocalDate.now();
 		state.idleAnimationState.copyFrom(entity.idleAnimationState);
+		state.disassembleAnimationState.copyFrom(entity.disassembleAnimationState);
+		state.assembleAnimationState.copyFrom(entity.assembleAnimationState);
 	}
 }

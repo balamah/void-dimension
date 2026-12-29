@@ -1,6 +1,7 @@
 package net.balamah.voiddim.entity.custom;
 
 import net.balamah.voiddim.entity.ModEntityStatuses;
+import net.balamah.voiddim.entity.custom.ai.goal.ToggleAssemblyGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityEvent.Value;
@@ -10,6 +11,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.phys.Vec3;
 
 // TODO: Implement FractureEntity entity
 public class FractureEntity extends CorruptedHostileEntity {
@@ -36,8 +39,19 @@ public class FractureEntity extends CorruptedHostileEntity {
 	public void tick() {
 		super.tick();
 
-		if (this.level().isClientSide()) {
+		if (this.hatTarget()) {
+			this.getLookControl().setLookAt(this.getTarget(), 30.0F, 30.0F);
+		}
+
+		if (this.level().isClientSide() && this.hasTarget()) {
 			this.setupAnimationStates();
+		}
+
+		if (!this.level().isClientSide() && !this.hasTarget()) {
+			this.setYRot(this.yRotO);
+			this.setXRot(this.xRotO);
+			this.setYHeadRot(this.yHeadRotO);
+			this.setYBodyRot(this.yBodyRotO);
 		}
 	}
 
@@ -55,9 +69,25 @@ public class FractureEntity extends CorruptedHostileEntity {
 		}
 	}
 
+	@Override
+	public float rotate(Rotation rotation) {
+		if (this.hasTarget()) {
+			super.rotate(rotation);
+		}
+
+		return 0;
+	}
+
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+
+		this.goalSelector.addGoal(2, new ToggleAssemblyGoal(this));
+	}
+
 	protected void setupAnimationStates() {
         if (this.idleAnimationTimeout <= 0) {
-            this.idleAnimationTimeout = 34;
+            this.idleAnimationTimeout = 40;
             this.idleAnimationState.start(this.tickCount);
         } else {
             --this.idleAnimationTimeout;
