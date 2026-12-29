@@ -34,7 +34,7 @@ public class FractureEntity extends CorruptedHostileEntity {
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.ATTACK_DAMAGE, 7.6f)
 			.add(Attributes.FOLLOW_RANGE, 35)
-			.add(Attributes.MOVEMENT_SPEED, 0.3F);
+			.add(Attributes.MOVEMENT_SPEED, 0.36F);
 	}
 
 	@Override
