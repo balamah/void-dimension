@@ -12,7 +12,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.phys.Vec3;
 
 // TODO: Implement FractureEntity entity
 public class FractureEntity extends CorruptedHostileEntity {
@@ -32,14 +31,14 @@ public class FractureEntity extends CorruptedHostileEntity {
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.ATTACK_DAMAGE, 7.6f)
 			.add(Attributes.FOLLOW_RANGE, 35)
-			.add(Attributes.MOVEMENT_SPEED, 0.4F);
+			.add(Attributes.MOVEMENT_SPEED, 0.3F);
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
 
-		if (this.hatTarget()) {
+		if (this.hasTarget()) {
 			this.getLookControl().setLookAt(this.getTarget(), 30.0F, 30.0F);
 		}
 
@@ -59,9 +58,11 @@ public class FractureEntity extends CorruptedHostileEntity {
 	public void handleEntityEvent(@Value byte id) {
 		switch (id) {
 			case ModEntityStatuses.ASSEMBLE:
+				this.disassembleAnimationState.stop();
 				this.assembleAnimationState.start(this.tickCount);
 				break;
 			case ModEntityStatuses.DISASSEMBLE:
+				this.assembleAnimationState.stop();
 				this.disassembleAnimationState.start(this.tickCount);
 				break;
 			default: super.handleEntityEvent(id);

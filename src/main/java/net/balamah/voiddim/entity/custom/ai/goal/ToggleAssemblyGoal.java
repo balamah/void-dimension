@@ -44,6 +44,8 @@ public class ToggleAssemblyGoal extends Goal {
 
 		this.entity.setPermanentlyInvulnerable(!hasTarget);
 
-		world.broadcastEntityEvent(this.entity, entityStatus);
+		if (!world.isClientSide()) {
+			world.broadcastEntityEvent(this.entity, entityStatus);
+		}
 	}
 }
