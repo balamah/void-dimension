@@ -191,7 +191,11 @@ public class VoidDimensionRendering implements ClientModInitializer {
 				new EntitySpecs<FractureEntity>(ModEntities.FRACTURE,
 								  FractureModel.FRACTURE,
 								  FractureModel.getTexturedModelData(),
-								  FractureRenderer::new)
+								  FractureRenderer::new),
+				new EntitySpecs<FractureLegsEntity>(ModEntities.FRACTURE_LEGS,
+								  FractureLegsModel.FRACTURE_LEGS,
+								  FractureLegsModel.getTexturedModelData(),
+								  FractureLegsRenderer::new)
 				);
 
 
