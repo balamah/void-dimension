@@ -3,6 +3,8 @@ package net.balamah.voiddim.entity.custom;
 import net.balamah.voiddim.entity.ModEntityStatuses;
 import net.balamah.voiddim.entity.custom.ai.goal.ToggleAssemblyGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityEvent.Value;
 import net.minecraft.world.entity.EntityType;
@@ -12,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
+import net.balamah.voiddim.sound.ModSounds;
 
 // TODO: Implement FractureEntity entity
 public class FractureEntity extends CorruptedHostileEntity {
@@ -84,6 +87,16 @@ public class FractureEntity extends CorruptedHostileEntity {
 		super.registerGoals();
 
 		this.goalSelector.addGoal(2, new ToggleAssemblyGoal(this));
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.SHATTERED_SENTINEL_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return ModSounds.SHATTERED_SENTINEL_HIT;
 	}
 
 	protected void setupAnimationStates() {
