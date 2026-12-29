@@ -1,5 +1,7 @@
 package net.balamah.voiddim.entity.custom;
 
+import net.balamah.voiddim.entity.custom.ai.goal.AttackNearEntityGoal;
+import net.balamah.voiddim.entity.custom.ai.goal.FollowEntityGoal;
 import net.balamah.voiddim.entity.custom.base.CorruptedHostileEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -20,5 +22,23 @@ public class FractureLegsEntity extends CorruptedHostileEntity {
 			.add(Attributes.ATTACK_DAMAGE, 6.7f)
 			.add(Attributes.FOLLOW_RANGE, 35)
 			.add(Attributes.MOVEMENT_SPEED, 0.36F);
+	}
+
+	@Override
+	protected void initAttackGoals() {
+		this.goalSelector.addGoal(
+			1, new AttackNearEntityGoal<FractureEntity>(
+				this, 1.0, false, 25, FractureEntity.class
+			)
+		);
+	}
+
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+
+		this.goalSelector.addGoal(
+			3, new FollowEntityGoal(this, FractureEntity.class, 1, 4f, 16)
+		);
 	}
 }

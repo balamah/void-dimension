@@ -487,7 +487,7 @@ public class ModEntities {
 		FractureLegsEntity.class,
 		EntityType.Builder.of(FractureLegsEntity::new, MobCategory.MONSTER)
 			.sized(0.5F, 0.9F)
-			.eyeHeight(1.235F)
+			.eyeHeight(0.9f)
 			.passengerAttachments(1.2375F)
 			.clientTrackingRange(10)
 	);
