@@ -33,6 +33,8 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class GettersHelper {
 	public static Direction getHorizontalFacing(Entity entity) {
@@ -190,5 +192,18 @@ public class GettersHelper {
 		return entities.stream()
 			.min(Comparator.comparingDouble(entity::distanceToSqr))
 			.orElse(null);
+	}
+	
+	public static <T extends Entity> boolean isEntityNearby(
+		Level world, Vec3 position, double radius, Class<T> crushClass
+	) {
+		AABB box = new AABB(
+			position.x - radius, position.y - radius, position.z - radius,
+			position.x + radius, position.y + radius, position.z + radius
+		);
+
+		List<T> entities = world.getEntitiesOfClass(crushClass, box, entity -> entity.isAlive());
+
+		return !entities.isEmpty();
 	}
 }

@@ -1,11 +1,9 @@
 package net.balamah.voiddim.entity.custom.ai.goal;
 
 import net.minecraft.world.entity.PathfinderMob;
-
-import java.util.List;
-
+import net.minecraft.world.level.Level;
+import net.balamah.voiddim.custom.helpers.GettersHelper;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class AttackNearEntityGoal<T extends Entity> extends VoidHostileEntityAttackGoal {
@@ -24,20 +22,9 @@ public class AttackNearEntityGoal<T extends Entity> extends VoidHostileEntityAtt
 
 	@Override
 	public boolean canUse() {
-		return this.isEntityNearby();
-	}
-	
-	protected boolean isEntityNearby() {
+		Level world = this.entity.level();
 		Vec3 position = new Vec3(this.entity.getX(), this.entity.getY(), this.entity.getZ());
-		AABB box = new AABB(
-			position.x - this.radius, position.y - this.radius, position.z - this.radius,
-			position.x + this.radius, position.y + this.radius, position.z + this.radius
-		);
 
-		List<T> entities = this.entity.level().getEntitiesOfClass(
-			this.entityCrushClass, box, entity -> entity.isAlive()
-		);
-
-		return !entities.isEmpty();
+		return GettersHelper.isEntityNearby(world, position, this.radius, this.entityCrushClass);
 	}
 }
