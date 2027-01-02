@@ -84,6 +84,11 @@ public class ModConstants {
 			ModBlocks.CORRUPTED_TORCH, ModBlocks.CORRUPTED_WALL_TORCH, ModBlocks.CORRUPTED_LANTERN
 	};
 
+	// TODO: Complete dopplerTransformationOptions 
+	public static EntityType<?>[] dopplerTransformationOptions = {
+		EntityTypes.ZOMBIE
+	};
+
 	static {
 		entityCorruptionMap.put(EntityTypes.VILLAGER, EntityTypes.PILLAGER);
 		entityCorruptionMap.put(EntityTypes.SPIDER, ModEntities.CORRUPTED_SPIDER);
