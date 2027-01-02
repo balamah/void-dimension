@@ -35,4 +35,5 @@ public class ModEntityStatuses {
 	public static final byte ROAR_STOP           				= 105;
 	public static final byte ASSEMBLE            				= 106;
 	public static final byte DISASSEMBLE         				= 107;
+	public static final byte TRANSFORM           				= 108;
 }
